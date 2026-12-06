@@ -241,7 +241,7 @@
     "major": true,
     "d": "2026-12-06",
     "t": "Measured against plain Claude Code — better on all three KPIs",
-    "b": "19 questions about how MeaningSpace itself was built, same model, both run inside Claude Code. Compared with plain Claude Code, which can only search its own conversation logs in files and folders: accuracy rose from 62% to 96%; speed improved by 76% (87 s to 21 s per question, 4.1× faster); eco-token: tokens fell by 86% (21.8 M to 3.0 M). This compares two setups on Claude Code; it is not a comparison with the earlier chat-based MeaningSpace. Every question and both answers: [19 questions, every answer](meaningspace-benchmark-2026-12.html)."
+    "b": "Questions about how MeaningSpace itself was built, same model, both run inside Claude Code. Plain Claude Code read only raw conversation logs (JSONL) as files. On 19 fact questions: accuracy 90% → 96%; speed 70% less (66 s to 20 s per question); eco-token: tokens 82% less. On 3 \"what happened to …?\" questions, accuracy 67% → 100%. This compares two setups on Claude Code; it is not a comparison with the earlier chat-based MeaningSpace. Every question and both answers: [every answer, side by side](meaningspace-benchmark-2026-12.html)."
    }
   ]
  }

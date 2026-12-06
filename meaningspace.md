@@ -97,20 +97,29 @@ Search now reads a nightly Parquet copy of the meaning layer instead of the data
 
 ## December 2026: measured against plain Claude Code
 
-For this test we ran MeaningSpace as a memory layer inside Claude Code, and compared it with Claude Code on its own. We asked both the same 19 questions about how MeaningSpace itself was built between June and November 2026. Same model (Claude Opus 5.5, medium effort), one run per question.
+For this test we ran MeaningSpace as a memory layer inside Claude Code, and compared it with Claude Code on its own. Both answered the same questions about how MeaningSpace itself was built (June to December 2026), with the same model (Claude Opus 5.5, medium effort), one run per question.
 
-| 19 questions, one run each — three KPIs | Plain Claude Code | Claude Code + MeaningSpace |
+| 19 fact questions — three KPIs | Plain Claude Code | Claude Code + MeaningSpace |
 |---|---|---|
-| **Accuracy** (52 checked facts) | 32 (62%) | **50 (96%)**, +34 points |
-| **Speed** (time per question) | 87 s | **21 s**, 76% less (4.1× faster) |
-| **Eco-token** (tokens read and written) | 21.8 M | **3.0 M**, 86% less |
-| Tool calls (for reference) | 463 | 88, 81% less |
+| **Accuracy** (50 checked facts) | 45 (90%) | **48 (96%)** |
+| **Speed** (time per question) | 66 s | **20 s**, 70% less (3.3× faster) |
+| **Eco-token** (tokens read and written) | 14.4 M | **2.6 M**, 82% less |
+| Tool calls (for reference) | 325 | 77, 76% less |
 
-**How it was set up.** Plain Claude Code ran in an isolated folder that held only its own conversation logs (JSONL), with Glob, Grep and Read, no settings, hooks or MCP, billed through the API. The MeaningSpace run used the same model with MeaningSpace's memory tools. Each answer was scored against facts we checked in the raw conversation logs.
+**Questions people actually ask: "what happened to …?"** Three more questions asked how a decision ended up — for example, whether a plan was kept or reversed later. These favour a memory that records outcomes, so they are shown separately.
 
-**Limits.** We wrote the questions ourselves, from our own history, and ran each once. Next we will add questions asked off the cuff and repeat the runs.
+| 3 history questions | Plain Claude Code | Claude Code + MeaningSpace |
+|---|---|---|
+| **Accuracy** (9 checked facts) | 6 (67%) | **9 (100%)** |
+| **Speed** (time per question) | 88 s | **22 s**, 75% less (4.0× faster) |
+| **Eco-token** (tokens read and written) | 2.6 M | **0.3 M**, 88% less |
+| Tool calls (for reference) | 60 | 11, 82% less |
 
-**Every question and both answers:** [19 questions, every answer](meaningspace-benchmark-2026-12.html).
+**How it was set up.** Plain Claude Code ran in an isolated folder that held only raw conversation logs as plain files: Claude Code's own session logs (JSONL) and raw exports of the chat conversations (JSONL). It used Glob, Grep and Read only, with no settings, hooks or MCP, billed through the API. The MeaningSpace run used the same model with MeaningSpace's memory tools. Questions whose source conversations survive only inside MeaningSpace, with no raw JSONL, were replaced, so both sides had the same raw material. Answers were scored against facts we checked in the raw logs; one answer was re-scored by hand (see the answers page).
+
+**Limits.** We wrote the questions ourselves, from our own history, and ran each once. The three history questions are few; read the answers rather than the percentages.
+
+**Every question and both answers:** [every answer, side by side](meaningspace-benchmark-2026-12.html).
 
 ## Architecture
 
