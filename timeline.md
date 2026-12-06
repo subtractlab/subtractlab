@@ -1,6 +1,6 @@
 # MeaningSpace / DP Multi-Agent — Prior-Art Timeline
 
-**First published: 2026-07-16 (JST) · Updated 2026-11-20 · SubtractLab (one builder + AI)**
+**First published: 2026-07-16 (JST) · Updated 2026-12-07 · SubtractLab (one builder + AI)**
 
 The confirmed date of each mechanism's design, implementation and proof. Source: crystals inside MeaningSpace (timestamped, structured development records). The git history of this repository serves as a third-party-verifiable timestamp. Illustrated version: [history.html](https://subtractlab.com/history.html)
 
@@ -40,6 +40,7 @@ The confirmed date of each mechanism's design, implementation and proof. Source:
 | 2026-07-14 | **Made permanent — dp_lease, dp_journal, dp_swarm, COMMANDER_PLAYBOOK** — A global slot lock across processes (ticket files, stale recovery after 15 minutes), a structured run journal, no more decisions based on UI strings (moved to DOM attributes), a Haiku production preset (deterministic check → retry on the same model → escalate), and a decision table for the commander. dp_swarm.py benchmark 4/4 PASS, 9–15 s per item, ¥0 extra cost. |
 | 2026-07-15 | **Active coding loop in real use** — The commander runs its own checks and sends fixes back to a DP chat lane in an evaluator-optimizer loop; DP implemented the F6 flow hook v2 (mechanical detection of answers that skip memory). dp_swarm completed, response cleaning made permanent. Even the system manual was written by DP. |
 | 2026-07-16 | **This timeline and the full architecture published** — The whole structure — DP multi-agent, self-learning, self-repair, active coding — illustrated on [Architecture](architecture.html). |
+| 2026-07-25 | QIS retired — Measurement showed that QIS's three interference signals were not used in practice; the value came from the posi, nega and evolution text written at crystallization. The name was dropped, and that text is now attached to every search result. |
 
 ## Era 5 — Addresses for meaning, and public records
 | Date | Event |
@@ -60,8 +61,8 @@ The confirmed date of each mechanism's design, implementation and proof. Source:
 ## Era 6 — MeaningSpace as memory for Claude Code
 | Date | Event |
 |---|---|
-| 2026-11-23 | **MeaningSpace moves onto Claude Code** — The AI partner now runs inside Claude Code, and MeaningSpace becomes its memory. Each turn, hooks bring in the relevant past, and memory is searched with MeaningSpace's tools instead of by reading files. In a first test on five questions about past decisions, MeaningSpace answered 89% correctly against 59% without it, with about 60% less time and fewer tool calls. |
-| 2026-12-06 | **Measured against plain Claude Code — all three KPIs up** — 19 questions about how MeaningSpace itself was built, same model. Accuracy went from 62% to 96%, time to about a quarter, tokens to about a seventh, and tool calls to about a fifth. Every question and both answers: [19 questions, every answer](meaningspace-benchmark-2026-12.html). |
+| 2026-11-23 | **MeaningSpace moves onto Claude Code** — The AI partner now runs inside Claude Code, and MeaningSpace becomes its memory. Each turn, hooks bring in the relevant past, and memory is searched with MeaningSpace's tools instead of by reading files. In a first test on five questions about past decisions, Claude Code with MeaningSpace answered 89% correctly; plain Claude Code, searching files and folders, answered 59%. Time and tool calls fell by about 60%. |
+| 2026-12-06 | **Measured against plain Claude Code — better on all three KPIs** — 19 questions about how MeaningSpace itself was built, same model, both run inside Claude Code. Plain Claude Code, which can only search its own conversation logs in files and folders, answered 62% correctly; Claude Code with MeaningSpace answered 96%. MeaningSpace also took about a quarter of the time, a seventh of the tokens and a fifth of the tool calls. This compares two setups on Claude Code; it is not a comparison with the earlier chat-based MeaningSpace. Every question and both answers: [19 questions, every answer](meaningspace-benchmark-2026-12.html). |
 
 ---
 *Every addition is dated by its commit. Evidence that entries were not altered: git history, GitHub Pages deploy records and search-engine index dates.*

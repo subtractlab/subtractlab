@@ -142,6 +142,12 @@
     "d": "2026-07-16",
     "t": "This timeline and the full architecture published",
     "b": "The whole structure — DP multi-agent, self-learning, self-repair, active coding — illustrated on <a href=\"architecture.html\">Architecture</a>."
+   },
+   {
+    "major": false,
+    "d": "2026-07-25",
+    "t": "QIS retired",
+    "b": "Measurement showed that QIS's three interference signals were not used in practice; the value came from the posi, nega and evolution text written at crystallization. The name was dropped, and that text is now attached to every search result."
    }
   ]
  },
@@ -229,13 +235,13 @@
     "major": true,
     "d": "2026-11-23",
     "t": "MeaningSpace moves onto Claude Code",
-    "b": "The AI partner now runs inside Claude Code, and MeaningSpace becomes its memory. Each turn, hooks bring in the relevant past, and memory is searched with MeaningSpace's tools instead of by reading files. In a first test on five questions about past decisions, MeaningSpace answered 89% correctly against 59% without it, with about 60% less time and fewer tool calls."
+    "b": "The AI partner now runs inside Claude Code, and MeaningSpace becomes its memory. Each turn, hooks bring in the relevant past, and memory is searched with MeaningSpace's tools instead of by reading files. In a first test on five questions about past decisions, Claude Code with MeaningSpace answered 89% correctly; plain Claude Code, searching files and folders, answered 59%. Time and tool calls fell by about 60%."
    },
    {
     "major": true,
     "d": "2026-12-06",
-    "t": "Measured against plain Claude Code — all three KPIs up",
-    "b": "19 questions about how MeaningSpace itself was built, same model. Accuracy went from 62% to 96%, time to about a quarter, tokens to about a seventh, and tool calls to about a fifth. Every question and both answers: [19 questions, every answer](meaningspace-benchmark-2026-12.html)."
+    "t": "Measured against plain Claude Code — better on all three KPIs",
+    "b": "19 questions about how MeaningSpace itself was built, same model, both run inside Claude Code. Plain Claude Code, which can only search its own conversation logs in files and folders, answered 62% correctly; Claude Code with MeaningSpace answered 96%. MeaningSpace also took about a quarter of the time, a seventh of the tokens and a fifth of the tool calls. This compares two setups on Claude Code; it is not a comparison with the earlier chat-based MeaningSpace. Every question and both answers: [19 questions, every answer](meaningspace-benchmark-2026-12.html)."
    }
   ]
  }

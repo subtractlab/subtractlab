@@ -55,6 +55,8 @@ description: "QIS replaces similarity-based AI retrieval with interference scori
 
 # QIS — Quantum Inspired Semantic Space
 
+*Retired on 25 July 2026.* Measurement showed that the three interference signals were not used in practice. The value came from the posi, nega and evolution text written at crystallization, which is now attached to every search result. This page is kept as a record of the design.
+
 **Search that computes instead of matching. Retrieval becomes reasoning.**
 
 QIS is the retrieval engine of [MeaningSpace](https://subtractlab.com/meaningspace). It replaces standard vector similarity search with interference-based scoring, making AI memory retrieval an act of computation rather than simple lookup.

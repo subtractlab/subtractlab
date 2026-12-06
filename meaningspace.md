@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "MeaningSpace — The AI's workspace where humans are the guest"
-description: "MeaningSpace is an AI-native semantic operating system. The AI accumulates meaning, searches, reasons, and builds — all from a single conversation. No terminal. No Claude Code. No Codex. Just talk."
+description: "MeaningSpace is an AI-native semantic operating system. The AI accumulates meaning, searches, reasons, and builds — all from a single conversation. Until 23 November 2026 it ran with no terminal and no Claude Code; since then it also runs as the memory layer inside Claude Code."
 ---
 
 <script type="application/ld+json">
@@ -14,7 +14,7 @@ description: "MeaningSpace is an AI-native semantic operating system. The AI acc
       "name": "What is MeaningSpace?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "MeaningSpace is an AI-native semantic operating system developed by Koji Okuda at SubtractLab. It inverts the conventional human-AI relationship: instead of AI assisting in a human workspace, the human enters the AI's meaning space through conversation. The AI accumulates 4,600+ crystals of compressed judgment, searches them in milliseconds via SweepSearch, and does the work inside the same conversation — without a terminal, an IDE, Claude Code or Codex. Running in production for 2+ years."
+        "text": "MeaningSpace is an AI-native semantic operating system developed by Koji Okuda at SubtractLab. It inverts the conventional human-AI relationship: instead of AI assisting in a human workspace, the human enters the AI's meaning space through conversation. The AI accumulates 4,600+ crystals of compressed judgment, searches them in milliseconds via SweepSearch, and does the work inside the same conversation — without a terminal, an IDE, Claude Code or Codex. That was the setup until 23 November 2026; since then the same memory also runs inside Claude Code. SweepSearch was retired on 1 September 2026, when search became one fused path. Running in production for 2+ years."
       }
     },
     {
@@ -22,7 +22,7 @@ description: "MeaningSpace is an AI-native semantic operating system. The AI acc
       "name": "How is MeaningSpace different from Claude Code or Cursor?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Claude Code and Cursor read files from disk, summarize them into context, and write code in a terminal. MeaningSpace doesn't read files — it already knows. 4,600+ crystals of compressed meaning are searchable in one vector operation via SweepSearch (no reranker, no orchestration). The AI partner works inside MeaningSpace's own environment, directly from the chat window. No terminal. No file tree traversal. Meaning-first, not file-first."
+        "text": "Claude Code and Cursor read files from disk, summarize them into context, and write code in a terminal. MeaningSpace doesn't read files — it already knows. 4,600+ crystals of compressed meaning are searchable in one vector operation via SweepSearch (no reranker, no orchestration; SweepSearch was retired on 1 September 2026, when search became one fused path). The AI partner works inside MeaningSpace's own environment, directly from the chat window. No terminal. No file tree traversal. Meaning-first, not file-first."
       }
     },
     {
@@ -114,7 +114,7 @@ For this test we ran MeaningSpace as a memory layer inside Claude Code, and comp
 
 ## Architecture
 
-One conversation window. Behind it, MeaningSpace — a proprietary environment built and run by SubtractLab. Not Claude Code, not Codex, not an IDE plugin. Inside it the AI partner (internally called Eliza) remembers, searches, builds and checks its own work.
+One conversation window. Behind it, MeaningSpace — a proprietary environment built and run by SubtractLab. Not Claude Code, not Codex, not an IDE plugin. Inside it the AI partner (internally called Eliza) remembers, searches, builds and checks its own work. This was the setup until 23 November 2026. Since then the same memory also runs inside Claude Code (see [Timeline](history.html), Era 6).
 
 How the environment is wired, and what it is allowed to touch, is deliberately not published. What is published is the memory model below.
 
@@ -160,6 +160,8 @@ Every crystal carries three self-evaluation axes, written by the AI that did the
 This is why retrieval isn't lookup — it's computed reasoning. The AI doesn't just find similar memories. It finds memories whose *judgment* is relevant.
 
 ### QIS: Retrieval by Interference, Not Similarity
+
+*Retired on 25 July 2026.* Measurement showed that the three interference signals were not used in practice. The value came from the posi, nega and evolution text written at crystallization, which is now attached to every search result. This section is kept as a record.
 
 These three axes aren't just metadata. They are **searchable vectors**. When the AI searches for relevant memories, [QIS (Quantum Inspired Semantic Space)](https://subtractlab.com/qis) computes an interference score across posi, nega, and evolution_point — not just text similarity. A crystal whose failures are relevant to your current situation ranks higher than one that merely mentions the same topic. This is what no other memory system does: retrieve by *judgment relevance*, not keyword or embedding proximity alone.
 
