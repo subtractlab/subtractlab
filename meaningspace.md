@@ -102,13 +102,15 @@ For this test we ran MeaningSpace as a memory layer inside Claude Code, and comp
 | 19 questions, one run each | Plain Claude Code | Claude Code + MeaningSpace |
 |---|---|---|
 | Correct (52 checked facts) | 32 (62%) | 50 (96%) |
-| Time, all questions | 1,670 s | 424 s |
-| Tool calls | 469 | 92 |
-| Tokens read and written | 22.0 M | 3.1 M |
+| Time, all questions | 1,646 s | 401 s |
+| Tool calls | 463 | 88 |
+| Tokens read and written | 21.8 M | 3.0 M |
 
 **How it was set up.** Plain Claude Code ran in an isolated folder that held only its own conversation logs (JSONL), with Glob, Grep and Read, no settings, hooks or MCP, billed through the API. The MeaningSpace run used the same model with MeaningSpace's memory tools. Each answer was scored against facts we checked in the raw conversation logs.
 
 **Limits.** We wrote the questions ourselves, from our own history, and ran each once. Next we will add questions asked off the cuff and repeat the runs.
+
+**Every question and both answers:** [19 questions, every answer](meaningspace-benchmark-2026-12.html).
 
 ## Architecture
 
