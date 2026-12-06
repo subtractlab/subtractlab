@@ -99,12 +99,12 @@ Search now reads a nightly Parquet copy of the meaning layer instead of the data
 
 For this test we ran MeaningSpace as a memory layer inside Claude Code, and compared it with Claude Code on its own. We asked both the same 19 questions about how MeaningSpace itself was built between June and November 2026. Same model (Claude Opus 5.5, medium effort), one run per question.
 
-| 19 questions, one run each | Plain Claude Code | Claude Code + MeaningSpace |
+| 19 questions, one run each — three KPIs | Plain Claude Code | Claude Code + MeaningSpace |
 |---|---|---|
-| Correct (52 checked facts) | 32 (62%) | 50 (96%) |
-| Time, all questions | 1,646 s | 401 s |
-| Tool calls | 463 | 88 |
-| Tokens read and written | 21.8 M | 3.0 M |
+| **Accuracy** (52 checked facts) | 32 (62%) | **50 (96%)**, +34 points |
+| **Speed** (time per question) | 87 s | **21 s**, 76% less (4.1× faster) |
+| **Eco-token** (tokens read and written) | 21.8 M | **3.0 M**, 86% less |
+| Tool calls (for reference) | 463 | 88, 81% less |
 
 **How it was set up.** Plain Claude Code ran in an isolated folder that held only its own conversation logs (JSONL), with Glob, Grep and Read, no settings, hooks or MCP, billed through the API. The MeaningSpace run used the same model with MeaningSpace's memory tools. Each answer was scored against facts we checked in the raw conversation logs.
 

@@ -8,12 +8,12 @@ description: "The full answers from the December 2026 measurement: the same 19 q
 
 These are the answers behind the [December 2026 measurement](meaningspace.html#december-2026-measured-against-plain-claude-code). Both setups ran inside Claude Code with the same model (Claude Opus 5.5, medium effort), one run per question. The questions ask how MeaningSpace itself was built between June and November 2026. Each answer was scored against facts we checked in the raw conversation logs.
 
-| 19 questions, one run each | Plain Claude Code | Claude Code + MeaningSpace |
+| 19 questions, one run each — three KPIs | Plain Claude Code | Claude Code + MeaningSpace |
 |---|---|---|
-| Correct (52 checked facts) | 32 (62%) | 50 (96%) |
-| Time, all questions | 1,646 s | 401 s |
-| Tool calls | 463 | 88 |
-| Tokens read and written | 21.8 M | 3.0 M |
+| **Accuracy** (52 checked facts) | 32 (62%) | **50 (96%)**, +34 points |
+| **Speed** (time per question) | 87 s | **21 s**, 76% less (4.1× faster) |
+| **Eco-token** (tokens read and written) | 21.8 M | **3.0 M**, 86% less |
+| Tool calls (for reference) | 463 | 88, 81% less |
 
 The answers were written in Japanese and translated into English. File names, paths and internal tool names are replaced with "an internal file" or "an internal tool"; numbers, dates and what happened are unchanged. Question 17 is left out because its answer contains personal data. Open a question to read both answers.
 
