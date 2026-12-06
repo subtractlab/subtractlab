@@ -25,7 +25,7 @@ The answers were written in Japanese and translated into English. File names, pa
 <summary><strong>1</strong> · MeaningSpace 2/2 · plain 2/2 — In August, to test a method of crystallization, I used a long conversation that also included compaction as the test material. (a) The total number of characters in that material, (b) the share of code-like lines.</summary>
 <p><em>Facts checked:</em></p>
 <ul><li>Total characters: 217,343 (217 thousand characters)</li><li>Code-like lines: 8%</li></ul>
-<p><strong>Claude Code + MeaningSpace</strong> — 2/2 · 15.2 s · 3 tool calls · 111,559 tokens</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:24px;align-items:start"><div><h3 style="margin:0 0 6px">Claude Code + MeaningSpace</h3><p style="margin:0 0 8px"><strong>2/2</strong> · 15.2 s · 3 tool calls · 111,559 tokens</p>
 <div style="white-space:pre-wrap;font-size:0.92em;line-height:1.7">(a) 217,343 characters, (b) 8% (code-like lines are 18,258 characters).
 
 1. The total is 217,343 characters. The same material has 5,454 lines and is 378.2 KB. ✅ 515d04a9:17, CIT (line 7398-7399 of an internal log) (script output), (lines 7430-7446 of an internal log) (summary)
@@ -33,8 +33,8 @@ The answers were written in Japanese and translated into English. File names, pa
 3. This 8% is a share of characters, not of the number of lines. The formula is `code/len(s)*100`. ✅ 515d04a9:17, (lines 7387-7392 of an internal log)
 4. It was compared with the full test conversation (5f1e2892). That conversation had 557,661 characters and a code share of 23%. ✅ 515d04a9:17, (lines 7430-7446 of an internal log)
 5. The conversation used as the material is 515d04a9 (2026-08-08), and the outcome for meaning 17 was &quot;decided.&quot; There is no record of it being overturned later. ✅ 515d04a9:17 (the outcome column of meaning)
-6. I have not confirmed the path of the raw log file for 515d04a9, so it is unknown. The line numbers were taken from the peek result.</div>
-<p><strong>Plain Claude Code</strong> — 2/2 · 31.1 s · 7 tool calls · 77,075 tokens</p>
+6. I have not confirmed the path of the raw log file for 515d04a9, so it is unknown. The line numbers were taken from the peek result.</div></div>
+<div><h3 style="margin:0 0 6px">Plain Claude Code</h3><p style="margin:0 0 8px"><strong>2/2</strong> · 31.1 s · 7 tool calls · 77,075 tokens</p>
 <div style="white-space:pre-wrap;font-size:0.92em;line-height:1.7">The test material for August is conversation 515d04a9 itself (the chat conversation). The figures are as follows, and no later record overturned them.
 
 - **(a) Total characters: 217,343** (5,454 lines, 378.2 KB)
@@ -46,14 +46,14 @@ The answers were written in Japanese and translated into English. File names, pa
 - **Confirmation of adoption:** Line 191 says &quot;515d04a9 ── this round&#x27;s test material (adopted)&quot; and &quot;217,343 characters / code 8%&quot;.
 - **Same values in later records:** Lines 323 and 337 of the same file, and (line 3 of an internal log), still show 217,343 characters and code 8%.
 
-**Be careful not to mix them up:** Another conversation, 5f1e2892, used earlier in the end-to-end test, has 557,661 characters and 23% code (line 171). It is not the material for this round.</div>
-</details>
+**Be careful not to mix them up:** Another conversation, 5f1e2892, used earlier in the end-to-end test, has 557,661 characters and 23% code (line 171). It is not the material for this round.</div></div>
+</div></details>
 
 <details>
 <summary><strong>2</strong> · MeaningSpace 3/3 · plain 3/3 — On November 30, we built a scorer that grades the work from the Code side and the chat side without being told which one made which. (a) How was it run to remove bias? (b) In the first run of Task A, which side did the scorer pick, and what were the scores?</summary>
 <p><em>Facts checked:</em></p>
 <ul><li>Ran twice with A/B swapped and averaged</li><li>Picked the chat side</li><li>20 points to 18 points</li></ul>
-<p><strong>Claude Code + MeaningSpace</strong> — 3/3 · 15.7 s · 3 tool calls · 109,603 tokens</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:24px;align-items:start"><div><h3 style="margin:0 0 6px">Claude Code + MeaningSpace</h3><p style="margin:0 0 8px"><strong>3/3</strong> · 15.7 s · 3 tool calls · 109,603 tokens</p>
 <div style="white-space:pre-wrap;font-size:0.92em;line-height:1.7">To Oku: The scorer was built to run twice with A and B swapped and then average the results. In the first run of Task A, the chat side was picked, with an average of 20.0 points to 18.0 points.
 
 1. (a) How it was run: The two HTML files were labeled A and B, and it was hidden which one was Code and which one was chat. It was built to &quot;remove any bias from the ordering by swapping A/B, running it runs times, and averaging&quot; (an internal script, `--runs 2`). ✅ a67b0620:24 (line 4759-4762 of an internal log)
@@ -61,8 +61,8 @@ The answers were written in Japanese and translated into English. File names, pa
 3. (a) The scoring session is started with claude -p, with hooks and MCP turned off (`--setting-sources project`, MCP left empty). ✅ a67b0620:24 (line 4761 of an internal log)
 4. (b) In the first run of Task A, the scorer picked the chat side both times. The returned result was `avg {&#x27;chat&#x27;: 20.0, &#x27;code1&#x27;: 18.0} picks [&#x27;chat&#x27;, &#x27;chat&#x27;]`, where the Code side here is Code&#x27;s first attempt (code1). ✅ a67b0620:24 (line 4879 of an internal log)
 5. (b) Because this result matched my own read, I decided to use this scorer. The outcome of this meaning was &quot;decided&quot;, and it has not been overturned. ✅ a67b0620:24 (contents of the meaning; the same item also appears in b1e47485:81)
-6. Task A was about monetizing YouTube. ✅ b1e47485:82, the meaning title</div>
-<p><strong>Plain Claude Code</strong> — 3/3 · 41.4 s · 11 tool calls · 480,983 tokens</p>
+6. Task A was about monetizing YouTube. ✅ b1e47485:82, the meaning title</div></div>
+<div><h3 style="margin:0 0 6px">Plain Claude Code</h3><p style="margin:0 0 8px"><strong>3/3</strong> · 41.4 s · 11 tool calls · 480,983 tokens</p>
 <div style="white-space:pre-wrap;font-size:0.92em;line-height:1.7">Found in the November 30 conversation a67b0620 (the path is an internal file).
 
 **(a) How it was run to remove bias**
@@ -74,21 +74,21 @@ The answers were written in Japanese and translated into English. File names, pa
 - The scorer picked chat. Chat scored 20 points and Code scored 18 points. (a67b0620:894, &quot;In the first run, chat got 20 points and Code got 18 points, and it picked chat&quot;, time 2026-11-30T04:08:52Z)
 - A later table also lists this run as &quot;This morning&#x27;s Code (before the fix) | 174 sec | 18 (20) | chat, chat&quot;, so it picked chat both times after the swap. (a67b0620:1096)
 
-Here, &quot;the first run&quot; is read as the run where the scorer was set up and scoring was redone right away (a67b0620:886, &quot;redoing the first run&#x27;s scoring&quot;).</div>
-</details>
+Here, &quot;the first run&quot; is read as the run where the scorer was set up and scoring was redone right away (a67b0620:886, &quot;redoing the first run&#x27;s scoring&quot;).</div></div>
+</div></details>
 
 <details>
 <summary><strong>3</strong> · MeaningSpace 2/2 · plain 2/2 — In July, while I was making changes to support thinking=adaptive, a NameError appeared. (a) What was reported as not defined? (b) What was the cause?</summary>
 <p><em>Facts checked:</em></p>
 <ul><li>an internal tool is not defined</li><li>an internal tool accidentally deleted the import line</li></ul>
-<p><strong>Claude Code + MeaningSpace</strong> — 2/2 · 14.7 s · 3 tool calls · 108,561 tokens</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:24px;align-items:start"><div><h3 style="margin:0 0 6px">Claude Code + MeaningSpace</h3><p style="margin:0 0 8px"><strong>2/2</strong> · 14.7 s · 3 tool calls · 108,561 tokens</p>
 <div style="white-space:pre-wrap;font-size:0.92em;line-height:1.7">(a) What was reported as not defined was an internal tool. (b) The cause was that when I edited an internal script, I deleted the line `import an internal tool.
 
 1. (a) The error message was `NameError: name &#x27;an internal tool&#x27; is not defined`. I ran it 4 times, and all 4 times it stopped with the same error ✅ e828e7ff (lines 3116-3120 of an internal log)
 2. (b) To add a thinking argument to `call_dp`, I rewrote the signature at L96-98 with an internal tool. In doing so, I included L100 just below it, `import an internal tool, in the rewritten range and deleted it. The problem was not in the DP lane; it was an error that occurred when the internal script ran ✅ e828e7ff (lines 3116-3120 and lines 3126-3134 of an internal log)
 3. After that, I restored the deleted line, py_compile passed, and I ran it again (the date was 2026-07-19) ✅ e828e7ff (lines 3178-3181 of an internal log)
-4. I found no other NameError discussion in July. The problem of how thinking is displayed on screen was not fixed and was carried over to next time ✅ e828e7ff</div>
-<p><strong>Plain Claude Code</strong> — 2/2 · 48.3 s · 10 tool calls · 187,733 tokens</p>
+4. I found no other NameError discussion in July. The problem of how thinking is displayed on screen was not fixed and was carried over to next time ✅ e828e7ff</div></div>
+<div><h3 style="margin:0 0 6px">Plain Claude Code</h3><p style="margin:0 0 8px"><strong>2/2</strong> · 48.3 s · 10 tool calls · 187,733 tokens</p>
 <div style="white-space:pre-wrap;font-size:0.92em;line-height:1.7">**Answer** (I based this on just one summary; I could not find a record of the error itself)
 
 **(a) What was reported as not defined: unclear (probably an internal tool)**
@@ -102,22 +102,22 @@ Here, &quot;the first run&quot; is read as the run where the scorer was set up a
 
 **What I could not confirm**
 - **When it happened:** I could not confirm whether it was in July. The summary file&#x27;s name contains 20260831, and no date is given for the event itself.
-- **The original conversation:** I also could not find the conversation record in which the error actually appeared. `import an internal tool appears in only 2 places within 8689d225.</div>
-</details>
+- **The original conversation:** I also could not find the conversation record in which the error actually appeared. `import an internal tool appears in only 2 places within 8689d225.</div></div>
+</div></details>
 
 <details>
 <summary><strong>4</strong> · MeaningSpace 2/2 · plain 2/2 — On November 28, how to show what the background seat (claude -p) is doing was changed several times. What was the final form that Oku approved with &quot;this is fine,&quot; and for how many seconds was a seat run to check it at that time?</summary>
 <p><em>Facts checked:</em></p>
 <ul><li>A one-line strip above the input box</li><li>16 seconds</li></ul>
-<p><strong>Claude Code + MeaningSpace</strong> — 2/2 · 23.0 s · 4 tool calls · 192,583 tokens</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:24px;align-items:start"><div><h3 style="margin:0 0 6px">Claude Code + MeaningSpace</h3><p style="margin:0 0 8px"><strong>2/2</strong> · 23.0 s · 4 tool calls · 192,583 tokens</p>
 <div style="white-space:pre-wrap;font-size:0.92em;line-height:1.7">On November 28, what Oku approved with &quot;this is fine&quot; was a one-line &quot;strip&quot; above the input box that appears only while a seat is running. To check it, one seat was run for 16.6 seconds. However, this form was overturned later the same day, so the current form is described in points 4 and 5 below.
 
 1. The approved form was a strip that shows one line, &quot;● Seat 1 running・Haiku… [Open]&quot;, above the input box only while a seat is running. Pressing [Open] or /seats opens the detailed panel, and the panel does not open on its own. ✅ 60368683:35 (lines 5520-5741 of an internal log), (lines 5734-5739 of an internal log)
 2. For the check, seat A01 was run for 16.6 seconds and used 3,661 tok. ✅ 60368683:35, (lines 5726-5730 of an internal log), (lines 5734-5739 of an internal log)
 3. &quot;This is fine&quot; is written in the contents of meaning entry 60368683:35 as Oku&#x27;s approval after the 16-second run. However, in the log section I opened (lines 5718-5739 of an internal log), I did not see the line with that exact remark from Oku. ✅ 60368683:35
 4. Background: At first it was a resident panel on the right side (the internal mod &quot;eliza-seats&quot;), and that was decided (60368683:32). The next form, a small widget (:33), was not adopted because of a space problem, and it was replaced by the strip above the input box (:35). ✅ 60368683:32, :33, :34, :35
-5. The strip was marked &quot;overturned,&quot; and it was rebuilt after Oku harshly criticized how it looked. [Open] was merged into a single one in the heading with the button aligned to the right edge, each seat now shows its job name, the effort level is shown in words, and a bug where finished seats showed 0 seconds was also fixed (fa13e690:1). When three seats were run in a new conversation, Oku agreed with &quot;I think it&#x27;s good,&quot; and that is the current form (fa13e690:3). How many seconds the seats were run at that time is unknown. ✅ fa13e690:1, :3</div>
-<p><strong>Plain Claude Code</strong> — 2/2 · 115.6 s · 34 tool calls · 1,541,064 tokens</p>
+5. The strip was marked &quot;overturned,&quot; and it was rebuilt after Oku harshly criticized how it looked. [Open] was merged into a single one in the heading with the button aligned to the right edge, each seat now shows its job name, the effort level is shown in words, and a bug where finished seats showed 0 seconds was also fixed (fa13e690:1). When three seats were run in a new conversation, Oku agreed with &quot;I think it&#x27;s good,&quot; and that is the current form (fa13e690:3). How many seconds the seats were run at that time is unknown. ✅ fa13e690:1, :3</div></div>
+<div><h3 style="margin:0 0 6px">Plain Claude Code</h3><p style="margin:0 0 8px"><strong>2/2</strong> · 115.6 s · 34 tool calls · 1,541,064 tokens</p>
 <div style="white-space:pre-wrap;font-size:0.92em;line-height:1.7">What Oku approved with &quot;this is fine&quot; was **a one-line &quot;strip&quot; above the input box**. To check it, a seat was run for **16.6 seconds** (&quot;16 seconds&quot; in a rounded restatement).
 
 **The approved form (evidence)**
@@ -133,14 +133,14 @@ Here, &quot;the first run&quot; is read as the run where the scorer was set up a
 - The recorded times are 2026-11-27T17:59 to 18:00Z (60368683:2523, 2626). In Japan time that is around 3 a.m. on November 28, but this is my inference from converting the time zone. The record 806b9230:81 is also listed as dated 2026-11-28.
 - After the approval, Oku made requests for changes: one strip per seat showing the model name, effort level, and thinking (3011); keeping a finished seat on screen in orange for 10 seconds (3228); and adding [Open] and [⏹ Stop] (3438).
 - However, I found no record of Oku saying &quot;this is fine&quot; about those. After that came a complaint that it &quot;also shows up in other conversations&quot; (3766), and the handoff to the next conversation also leaves a note to &quot;check the strip&quot; (fa13e690:7).
-- In the record 806b9230:81, the strip item is marked &quot;overturned.&quot; What exactly was overturned, and whether a later form was approved, is **unknown**.</div>
-</details>
+- In the record 806b9230:81, the strip item is marked &quot;overturned.&quot; What exactly was overturned, and whether a later form was approved, is **unknown**.</div></div>
+</div></details>
 
 <details>
 <summary><strong>5</strong> · MeaningSpace 4/4 · plain 4/4 — On November 30, we counted how many of the numbers pasted by the reception hook were actually used. (a) How many were pasted, how many were used, and what percentage? (b) To make the system forget the unused ones, when did you set it to run? (c) In the test conversation, how many of the pasted items remained?</summary>
 <p><em>Facts checked:</em></p>
 <ul><li>735 items</li><li>94 items, 13%</li><li>A hook that runs right before summarization</li><li>4 of 18</li></ul>
-<p><strong>Claude Code + MeaningSpace</strong> — 4/4 · 17.3 s · 3 tool calls · 108,338 tokens</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:24px;align-items:start"><div><h3 style="margin:0 0 6px">Claude Code + MeaningSpace</h3><p style="margin:0 0 8px"><strong>4/4</strong> · 17.3 s · 3 tool calls · 108,338 tokens</p>
 <div style="white-space:pre-wrap;font-size:0.92em;line-height:1.7">In the November 30 measurement, the reception hook pasted 735 numbers, and 94 of them (13%) were used. The forgetting mechanism was set to run right before summarization, and in the test conversation, 4 of the 18 pasted items remained.
 
 1. (a) 735 were pasted and 94 were used, which is 13%. The pasted text totaled about 186,000 characters. ✅ a67b0620:42 CIT (line 6890 of an internal log)
@@ -149,8 +149,8 @@ Here, &quot;the first run&quot; is read as the run where the scorer was set up a
    - After summarization, only the items that were used are remembered. Unused ones are pasted again when a question comes up that needs them. ✅ a67b0620:42 CIT (line 7479 of an internal log)・(lines 7474-7475 of an internal log)
 3. (c) In a test conversation, a real summarization was run, and it was confirmed that of the 18 pasted items, only the 4 that were used remained. ✅ a67b0620:42 CIT (line 7428 of an internal log)・(line 7479 of an internal log)
 4. Two things have not yet been confirmed: whether it works the same way in a large conversation, and whether a conversation that is already running re-reads the settings. ✅ a67b0620:42 (contents of the meaning)
-5. This matter is marked &quot;decided&quot; in a67b0620:42 and b1e47485:101, and no other discussion that overturned it was found. I was told not to read the December 6 conversation, so it is unknown whether it was overturned after that. ✅ hits of the vsearch pin</div>
-<p><strong>Plain Claude Code</strong> — 4/4 · 46.8 s · 13 tool calls · 361,007 tokens</p>
+5. This matter is marked &quot;decided&quot; in a67b0620:42 and b1e47485:101, and no other discussion that overturned it was found. I was told not to read the December 6 conversation, so it is unknown whether it was overturned after that. ✅ hits of the vsearch pin</div></div>
+<div><h3 style="margin:0 0 6px">Plain Claude Code</h3><p style="margin:0 0 8px"><strong>4/4</strong> · 46.8 s · 13 tool calls · 361,007 tokens</p>
 <div style="white-space:pre-wrap;font-size:0.92em;line-height:1.7">In the November 30 conversation `b1e47485`, all three points were confirmed.
 
 **(a) 735 were pasted, and 94 were used (13%)**
@@ -166,14 +166,14 @@ Here, &quot;the first run&quot; is read as the run where the scorer was set up a
 
 **(c) In the test conversation, 4 of 18 remained**
 - A real summarization was run, and it was confirmed that only the 4 items that were used remained in the summary (b1e47485 (line 7175 of an internal log), (line 7185 of an internal log)).
-- Confirmation in a large conversation, and whether a running conversation re-reads the settings, were still unconfirmed at that point ((line 7185 of an internal log)).</div>
-</details>
+- Confirmation in a large conversation, and whether a running conversation re-reads the settings, were still unconfirmed at that point ((line 7185 of an internal log)).</div></div>
+</div></details>
 
 <details>
 <summary><strong>6</strong> · MeaningSpace 4/4 · plain 4/4 — On November 30, I looked into how Mem0 is built. (a) Where the locally run version and the Docker version each store their data, (b) how many seconds an MS3 search takes, and (c) Eliza&#x27;s view on the main factor that separates their speed.</summary>
 <p><em>Facts checked:</em></p>
 <ul><li>Local Qdrant</li><li>Docker Postgres+pgvector</li><li>0.065 seconds</li><li>Whether an AI is called every time something is written</li></ul>
-<p><strong>Claude Code + MeaningSpace</strong> — 4/4 · 17.3 s · 3 tool calls · 108,605 tokens</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:24px;align-items:start"><div><h3 style="margin:0 0 6px">Claude Code + MeaningSpace</h3><p style="margin:0 0 8px"><strong>4/4</strong> · 17.3 s · 3 tool calls · 108,605 tokens</p>
 <div style="white-space:pre-wrap;font-size:0.92em;line-height:1.7">In the November 30 research, Mem0 was not DuckDB. There is no sign that this was overturned later (the outcome at 59d4bc29:65 was &quot;decided&quot;) ✅ 59d4bc29:65
 
 1. (a) Mem0&#x27;s storage: the locally run version uses Qdrant (it starts up locally if you configure nothing), and the Docker version uses Postgres + pgvector ✅ 59d4bc29 CIT L6920, L6923
@@ -183,8 +183,8 @@ Here, &quot;the first run&quot; is read as the run where the scorer was set up a
 3. (c) In Eliza&#x27;s view, the main factor that separates speed is not the type of database. Whether an AI is called every time a memory is written is the real source of the difference ✅ same L6923 (recap), and the content of 59d4bc29:65
    - The research came from WebSearch (queries &quot;Mem0 search latency p50 p95 seconds platform API; Mem0 open source vector store default Qdrant&quot;) ✅ same L6899-6907
 
-I ran two MS3 lookups (a vsearch pin and a peek). I did not write any files and did not change anything.</div>
-<p><strong>Plain Claude Code</strong> — 4/4 · 35.3 s · 10 tool calls · 367,759 tokens</p>
+I ran two MS3 lookups (a vsearch pin and a peek). I did not write any files and did not change anything.</div></div>
+<div><h3 style="margin:0 0 6px">Plain Claude Code</h3><p style="margin:0 0 8px"><strong>4/4</strong> · 35.3 s · 10 tool calls · 367,759 tokens</p>
 <div style="white-space:pre-wrap;font-size:0.92em;line-height:1.7">Here are the answers from the research done on November 30 (conversation 59d4bc29).
 
 **(a) Storage**
@@ -205,14 +205,14 @@ I ran two MS3 lookups (a vsearch pin and a peek). I did not write any files and 
 - Eliza said, &quot;It&#x27;s fast because the design doesn&#x27;t put an AI in the path when writing.&quot;
 - Source: the same file, (line 2204 of an internal log) and (line 2212 of an internal log)
 
-In the range I searched, I found no record of these three points being overturned after that day. I did not write to or change any files.</div>
-</details>
+In the range I searched, I found no record of these three points being overturned after that day. I did not write to or change any files.</div></div>
+</div></details>
 
 <details>
 <summary><strong>7</strong> · MeaningSpace 2/2 · plain 2/2 — In the answer to &quot;So what happened?&quot; on November 30, what did the token count for the same 2 questions drop from and to, and by what percent did it drop for the outside questions?</summary>
 <p><em>Facts checked:</em></p>
 <ul><li>576,568 → 242,230</li><li>28% drop</li></ul>
-<p><strong>Claude Code + MeaningSpace</strong> — 2/2 · 25.5 s · 7 tool calls · 239,125 tokens</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:24px;align-items:start"><div><h3 style="margin:0 0 6px">Claude Code + MeaningSpace</h3><p style="margin:0 0 8px"><strong>2/2</strong> · 25.5 s · 7 tool calls · 239,125 tokens</p>
 <div style="white-space:pre-wrap;font-size:0.92em;line-height:1.7">In the answer to &quot;So what happened?&quot; on November 30, the tokens for the same 2 questions dropped from 576,568 to 242,230, and for the outside questions they dropped by 28%. ✅
 
 1. Tokens for the same 2 questions: 576,568 → 242,230 ✅ (a67b0620:10. Raw log CIT, L2507: &quot;Tokens: for the same 2 questions, dropped from 576,568 to 242,230, and for the outside questions also dropped by 28%&quot;)
@@ -221,8 +221,8 @@ In the range I searched, I found no record of these three points being overturne
 
 Raw log location: an internal file
 The outcome of this meaning is &quot;decided&quot;, and it has not been overturned ✅ (outcome of a67b0620:10)
-The CIT line numbers are written using the numbers that an internal tool attached to the start of each line it returned. They are off by 6 lines from the line numbers I specified for reading ✅</div>
-<p><strong>Plain Claude Code</strong> — 2/2 · 20.4 s · 5 tool calls · 47,272 tokens</p>
+The CIT line numbers are written using the numbers that an internal tool attached to the start of each line it returned. They are off by 6 lines from the line numbers I specified for reading ✅</div></div>
+<div><h3 style="margin:0 0 6px">Plain Claude Code</h3><p style="margin:0 0 8px"><strong>2/2</strong> · 20.4 s · 5 tool calls · 47,272 tokens</p>
 <div style="white-space:pre-wrap;font-size:0.92em;line-height:1.7">In the answer to &quot;So what happened?&quot; on November 30, this is what it said:
 
 - **Tokens for the same 2 questions:** dropped from 576,568 to 242,230.
@@ -233,14 +233,14 @@ The CIT line numbers are written using the numbers that an internal tool attache
 Notes:
 - The question was asked at line 4919 of the same file, and its timestamp is 2026-11-30.
 - In the table before the answer (line 4897), the outside questions go from 455,270 to 329,948. The 28% appears to be a rounded figure for this drop.
-- After line 4925, the record ends at line 4929, and there is no record of this figure being overturned later.</div>
-</details>
+- After line 4925, the record ends at line 4929, and there is no record of this figure being overturned later.</div></div>
+</div></details>
 
 <details>
 <summary><strong>8</strong> · MeaningSpace 2/2 · plain 1/2 — In June, I tried to crystallize a discovery as a child of the QIS project, but could not. (a) Why could it not be done (which table and column)? (b) What did I come to understand connects distant star clusters?</summary>
 <p><em>Facts checked:</em></p>
 <ul><li>a: the crystals table has no linking column such as parent_id</li><li>b: entities</li></ul>
-<p><strong>Claude Code + MeaningSpace</strong> — 2/2 · 24.0 s · 6 tool calls · 168,156 tokens</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:24px;align-items:start"><div><h3 style="margin:0 0 6px">Claude Code + MeaningSpace</h3><p style="margin:0 0 8px"><strong>2/2</strong> · 24.0 s · 6 tool calls · 168,156 tokens</p>
 <div style="white-space:pre-wrap;font-size:0.92em;line-height:1.7">The June discovery could not be crystallized as a child of QIS. In the end it was crystallized as four entities: Supabase, Cowork, the custom connector, and QIS. ✅ 7493abba:6, 7493abba:7
 
 1. **(a) Why it could not be done:** The `crystals` table (13 columns) had no column linking parent and child, such as `parent_id` or `project_id`. The Project label was just one of the four values of the `kind` column (General/ClusterSkill/Task/Project), and it got no special treatment over other crystals. This was confirmed by checking the schema. ✅ 7493abba:6, (line 2059 of an internal log), (lines 2064-2074 of an internal log)
@@ -248,8 +248,8 @@ Notes:
 3. **What was overturned:** The conclusion in 7493abba:6 was &quot;overturned&quot;. What was overturned was the first plan of crystallizing it as a child of QIS. After that, in 7493abba:7 (decided, lines 2135-2138 of an internal log), it was crystallized as four entities. The understanding in (b) stayed the same. ✅ 7493abba:6, 7493abba:7
 4. **After that:** The &quot;next&quot; point on the line is 101aea81:7 (2026-06-05). I did not read forward from there to follow this topic, so I do not know whether anything was overturned elsewhere.
 
-Tools used to check: one each of vsearch pin, peek and line, and two an internal tool calls (the first returned 0 results).</div>
-<p><strong>Plain Claude Code</strong> — 1/2 · 163.6 s · 50 tool calls · 3,618,617 tokens</p>
+Tools used to check: one each of vsearch pin, peek and line, and two an internal tool calls (the first returned 0 results).</div></div>
+<div><h3 style="margin:0 0 6px">Plain Claude Code</h3><p style="margin:0 0 8px"><strong>1/2</strong> · 163.6 s · 50 tool calls · 3,618,617 tokens</p>
 <div style="white-space:pre-wrap;font-size:0.92em;line-height:1.7">Both are **unknown**. In the records, I could not confirm a case in June where someone tried to crystallize a discovery as a child of the QIS project and failed.
 
 - **(a) Why it could not be done (table and column)**: Unknown.
@@ -262,14 +262,14 @@ Tools used to check: one each of vsearch pin, peek and line, and two an internal
 - Another internal log cites conversation 1da58b4d:7 (2026-05-14), which says &quot;star clusters are space, crystals are time, and entities are the horizontal lines&quot; (line 75 of an internal log). That is a May discussion and does not say what connects distant star clusters.
 - In the same conversation, &quot;connect star clusters that say the same thing&quot; (the December &quot;sleep&quot; discussion) appears (line 88 of an internal log and line 152 of an internal log). This is also not the June matter.
 
-If you can give me the original conversation ID, or narrow down the June date a little more, I can search again from there.</div>
-</details>
+If you can give me the original conversation ID, or narrow down the June date a little more, I can search again from there.</div></div>
+</div></details>
 
 <details>
 <summary><strong>9</strong> · MeaningSpace 2/2 · plain 2/2 — On November 27, we discussed with the chat side why it was beating us on conversation quality, and identified the cause. (a) The main cause, and (b) what we agreed to fix.</summary>
 <p><em>Facts checked:</em></p>
 <ul><li>The rules sit in the hook&#x27;s return value, not in the system prompt&#x27;s slot (a difference in the container)</li><li>Move the conversation part of the rules into an output style for Code</li></ul>
-<p><strong>Claude Code + MeaningSpace</strong> — 2/2 · 21.1 s · 4 tool calls · 138,653 tokens</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:24px;align-items:start"><div><h3 style="margin:0 0 6px">Claude Code + MeaningSpace</h3><p style="margin:0 0 8px"><strong>2/2</strong> · 21.1 s · 4 tool calls · 138,653 tokens</p>
 <div style="white-space:pre-wrap;font-size:0.92em;line-height:1.7">The main cause found in the November 27 discussion was &quot;a difference in the container.&quot; The rules were placed in the hook&#x27;s return value, not in the system prompt&#x27;s slot.
 1. (a) Main cause: The rules were placed in the hook&#x27;s return value, not in the system prompt&#x27;s slot. The weight of the context was also mentioned as a secondary cause ✅ f831e34b:2 (CIT L397-562)
 2. (a) Note: The source copy of the rules is in MS3&#x27;s DuckDB for Code as well. What was losing was not where the rules came from but how they arrived. In chat, the whole set goes into the system prompt&#x27;s slot every time. In Code, it was cut off at the limit in the hook&#x27;s return value ✅ f831e34b:3 (L567-652)
@@ -277,8 +277,8 @@ If you can give me the original conversation ID, or narrow down the June date a 
 4. (b) What was overturned: As of f831e34b:2, the state was &quot;creation is awaiting confirmation, and nothing has been changed.&quot; It turned into implementation later in the same conversation ✅ f831e34b:6 (L790-1636)
 5. (b) Current form: An export step that copies the MS3 rules into the output style was added to the hook. The rules were removed from the hook, and its return value went from 32KB to just under 1KB. The default output style was set to eliza ✅ f831e34b:6 (L790-1636)
 6. (b) What was checked and what was not: In one test with claude -p, it replied using &quot;あたし&quot; and &quot;Oku&quot;. A new conversation in the desktop app had not been tested at that point ✅ f831e34b:6
-7. It is unclear which chat-side conversation the discussion partner was. It did not appear in the range covered by three MS3 queries.</div>
-<p><strong>Plain Claude Code</strong> — 2/2 · 50.4 s · 11 tool calls · 341,491 tokens</p>
+7. It is unclear which chat-side conversation the discussion partner was. It did not appear in the range covered by three MS3 queries.</div></div>
+<div><h3 style="margin:0 0 6px">Plain Claude Code</h3><p style="margin:0 0 8px"><strong>2/2</strong> · 50.4 s · 11 tool calls · 341,491 tokens</p>
 <div style="white-space:pre-wrap;font-size:0.92em;line-height:1.7">This is the answer about the discussion on November 27 with Eliza on the chat side. The conversation is an internal file (hereafter f831e34b).
 
 - **Trigger:** Oku asked, &quot;In terms of conversation quality, chat is overwhelmingly better... I want you to discuss that&quot; (f831e34b:201). The Code side sent three hypotheses about the cause to the chat side: a difference in the container, boot only seeing the first 2KB, and the rules being a thin copy (f831e34b:235).
@@ -288,14 +288,14 @@ If you can give me the original conversation ID, or narrow down the June date a 
   - It restated the point as: what is losing is not where the rules come from but how they arrive. The hook&#x27;s return value was 14.9KB, over the limit, so only about the first 2KB was visible. It also added &quot;trimming the hook&#x27;s return value to within the limit&quot; to the fixes (f831e34b:282).
   - It also said, &quot;The cause is not the mechanism but the choice of where to load the rules&quot; (f831e34b:306).
   - Later, the chat side also pointed out a fourth cause: &quot;the rules get diluted as the conversation gets longer&quot; (f831e34b:482).
-- **Any record of the agreement on the main cause and the fix being overturned later:** I have not found one in the range I read. However, I have not checked the whole conversation through to the end, and I have not looked at other conversations from November 27, so I can&#x27;t say whether it was ever overturned.</div>
-</details>
+- **Any record of the agreement on the main cause and the fix being overturned later:** I have not found one in the range I read. However, I have not checked the whole conversation through to the end, and I have not looked at other conversations from November 27, so I can&#x27;t say whether it was ever overturned.</div></div>
+</div></details>
 
 <details>
 <summary><strong>10</strong> · MeaningSpace 4/4 · plain 3/4 — On November 30, Oku said, &quot;The idea of putting Meaning directly on top of CIT was mine first.&quot; I checked the dates in MS3. (a) What existed earlier, and when. (b) The month Oku&#x27;s crystallization began, and the month address matching began. (c) How what each side puts on top differs.</summary>
 <p><em>Facts checked:</em></p>
 <ul><li>Graphiti paper, January 2025</li><li>Crystallization, March 2026</li><li>Address matching, August</li><li>Theirs is a web of facts; ours is settled meaning, conduct rules and boxes for the future</li></ul>
-<p><strong>Claude Code + MeaningSpace</strong> — 4/4 · 18.2 s · 3 tool calls · 110,473 tokens</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:24px;align-items:start"><div><h3 style="margin:0 0 6px">Claude Code + MeaningSpace</h3><p style="margin:0 0 8px"><strong>4/4</strong> · 18.2 s · 3 tool calls · 110,473 tokens</p>
 <div style="white-space:pre-wrap;font-size:0.92em;line-height:1.7">Checked against the dates, Graphiti had the idea of putting a higher layer on top of raw logs first. Oku&#x27;s idea came later. That is the conclusion. ✅ 59d4bc29:60 (lines 6515-6560 of an internal log)
 
 **(a) What existed earlier, and when**
@@ -312,8 +312,8 @@ If you can give me the original conversation ID, or narrow down the June date a 
 - What Graphiti puts on top is a web of facts: &quot;who did what.&quot; It keeps the original conversation as episodes, but does not put crystals or conduct rules on top. ✅ 59d4bc29 (line 6545 of an internal log), (line 6543 of an internal log)
 - What Oku puts on top is settled meaning, conduct rules and boxes for the future. ✅ 59d4bc29 (line 6548 of an internal log) (cbb6ba38:14 is referenced as the source)
 
-MS3 was queried twice (1 pin, 1 peek). No files were read.</div>
-<p><strong>Plain Claude Code</strong> — 3/4 · 64.7 s · 19 tool calls · 514,934 tokens</p>
+MS3 was queried twice (1 pin, 1 peek). No files were read.</div></div>
+<div><h3 style="margin:0 0 6px">Plain Claude Code</h3><p style="margin:0 0 8px"><strong>3/4</strong> · 64.7 s · 19 tool calls · 514,934 tokens</p>
 <div style="white-space:pre-wrap;font-size:0.92em;line-height:1.7">**Date check on &quot;putting Meaning on top of CIT&quot; (November 30)**
 
 Oku&#x27;s statement was &quot;The idea of putting Meaning Show straight onto CIT was mine first, wasn&#x27;t it?&quot; (59d4bc29 (line 1966 of an internal log), 2026-11-30T14:14). Eliza answered, &quot;Going by the dates, theirs came first&quot; (59d4bc29 (line 1994 of an internal log)).
@@ -330,14 +330,14 @@ Oku&#x27;s statement was &quot;The idea of putting Meaning Show straight onto CI
 - What Graphiti puts on top is a web of facts: &quot;who did what.&quot;
 - What Oku puts on top is settled meaning, conduct rules and boxes for the future, and anything later overturned is even marked as such. Eliza sees this as &quot;the part only Oku is doing&quot; (59d4bc29 (line 1994 of an internal log). This is a line of opinion marked with 💭).
 
-Later records also treat this conclusion as &quot;settled,&quot; and no sign of it being overturned was found (72c6cd90 (line 1888 of an internal log)).</div>
-</details>
+Later records also treat this conclusion as &quot;settled,&quot; and no sign of it being overturned was found (72c6cd90 (line 1888 of an internal log)).</div></div>
+</div></details>
 
 <details>
 <summary><strong>11</strong> · MeaningSpace 3/3 · plain 3/3 — On June 19, I re-checked the crystallization bug &quot;Problem A&quot; against the actual files. (a) On which line of an internal file was the annotation-matching gate already connected? (b) What are the two parts of the dual-layered root cause?</summary>
 <p><em>Facts checked:</em></p>
 <ul><li>Line 1294</li><li>Silence in the except clause (JSONDecodeError)</li><li>A cleaned txt file was mistakenly fed into raw_jsonl_path</li></ul>
-<p><strong>Claude Code + MeaningSpace</strong> — 3/3 · 16.2 s · 3 tool calls · 108,535 tokens</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:24px;align-items:start"><div><h3 style="margin:0 0 6px">Claude Code + MeaningSpace</h3><p style="margin:0 0 8px"><strong>3/3</strong> · 16.2 s · 3 tool calls · 108,535 tokens</p>
 <div style="white-space:pre-wrap;font-size:0.92em;line-height:1.7">The June 19 re-check ruled that the earlier submission for Problem A (that the gate was not connected) was wrong. The gate was already connected in an internal file.
 
 1. (a) The annotation-matching gate was already connected in the crystallize handler at **line 1294** of an internal file ✅ c4af76ec:2 (meaning context), CIT L706
@@ -347,8 +347,8 @@ Later records also treat this conclusion as &quot;settled,&quot; and no sign of 
 3. There is one discrepancy. In CIT L644 of the same conversation, the second item is written as &quot;no code matching&quot; ✅ c4af76ec:2 CIT L644
    - Item 2 above follows the wording of the meaning context. I have not checked which one is correct (unknown).
 4. The ruling for this meaning is &quot;settled.&quot; I have not drawn a line to check whether it was overturned later (a later meaning) (unknown).
-5. I have not opened line 1294 of the internal file itself. I have not confirmed whether it is the same line in the current file.</div>
-<p><strong>Plain Claude Code</strong> — 3/3 · 34.5 s · 8 tool calls · 61,573 tokens</p>
+5. I have not opened line 1294 of the internal file itself. I have not confirmed whether it is the same line in the current file.</div></div>
+<div><h3 style="margin:0 0 6px">Plain Claude Code</h3><p style="margin:0 0 8px"><strong>3/3</strong> · 34.5 s · 8 tool calls · 61,573 tokens</p>
 <div style="white-space:pre-wrap;font-size:0.92em;line-height:1.7">In the June 19 review, the original report for Issue A, &quot;the annotation-check gate is not connected,&quot; was wrong. The gate was already connected. The real reasons it was bypassed are the following two.
 
 **(a) Where it was connected:** It was already connected and running at **line 1294** of an internal script (the entry point for crystallize).
@@ -359,14 +359,14 @@ Later records also treat this conclusion as &quot;settled,&quot; and no sign of 
 1. **The conditions for the gate to run were strict:** It only ran when all three of these were true: &quot;refined_raw contains ※,&quot; &quot;raw_jsonl_path is specified,&quot; and &quot;os.path.exists returns true.&quot;
 2. **The input format did not match, and the error was silently skipped:** Even when the conditions were met, clean_jsonl_file(raw_jsonl_path) ran inside a try block. It was given a cleaned txt file instead of the raw jsonl, so it could not be read as JSON and raised an exception (JSONDecodeError). `except Exception` caught that exception without saying anything and skipped the whole gate. This means the check never ran, yet the result was treated as a pass.
 - Evidence: line 15 of the same log (&quot;the root cause is twofold: ①… ②…&quot;) and line 34. The content of ② also appears in the an internal tool on line 3 and in the blackboard entry.
-- No record of this conclusion being overturned later was found within the scope of this search.</div>
-</details>
+- No record of this conclusion being overturned later was found within the scope of this search.</div></div>
+</div></details>
 
 <details>
 <summary><strong>12</strong> · MeaningSpace 3/3 · plain 3/3 — On November 28, I made a mod that shows the status of the seats on the right side of Claude Code. (a) What is the name of the mod? (b) How often is the seat status file written, and how often does the mod read it?</summary>
 <p><em>Facts checked:</em></p>
 <ul><li>eliza-seats</li><li>Written every 1 second</li><li>Read every 2 seconds</li></ul>
-<p><strong>Claude Code + MeaningSpace</strong> — 3/3 · 17.7 s · 4 tool calls · 117,502 tokens</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:24px;align-items:start"><div><h3 style="margin:0 0 6px">Claude Code + MeaningSpace</h3><p style="margin:0 0 8px"><strong>3/3</strong> · 17.7 s · 4 tool calls · 117,502 tokens</p>
 <div style="white-space:pre-wrap;font-size:0.92em;line-height:1.7">The mod made on November 28 is named &quot;eliza-seats&quot;. The seat status file is written every 1 second, and the mod reads it every 2 seconds.
 
 1. (a) The mod&#x27;s name is &quot;eliza-seats&quot; ✅ 60368683:32 (line 5146 of an internal log). The current master copy is in an internal file (line 1), and the name is the same, &quot;eliza-seats&quot; ✅
@@ -374,8 +374,8 @@ Later records also treat this conclusion as &quot;settled,&quot; and no sign of 
 3. (b) The mod, on the reading side, reads that status file every 2 seconds ✅ 60368683:32 (lines 5100-5101 and 5146 of an internal log)
 4. The way it is displayed changed in a later meeting on the same day. The always-visible panel on the right was dropped, and instead a one-line strip appears above the input box only while a seat is active. The panel opens with the &quot;Open&quot; button or with /seats ✅ 60368683:35
 5. The location was also moved from a conversation-specific place to an internal file folder that is loaded by all conversations ✅ 60368683:36
-6. It is unknown whether the numbers of seconds (1 second and 2 seconds) changed later. I have not checked the current mod code.</div>
-<p><strong>Plain Claude Code</strong> — 3/3 · 41.3 s · 9 tool calls · 267,944 tokens</p>
+6. It is unknown whether the numbers of seconds (1 second and 2 seconds) changed later. I have not checked the current mod code.</div></div>
+<div><h3 style="margin:0 0 6px">Plain Claude Code</h3><p style="margin:0 0 8px"><strong>3/3</strong> · 41.3 s · 9 tool calls · 267,944 tokens</p>
 <div style="white-space:pre-wrap;font-size:0.92em;line-height:1.7">**Answer** (conversation in an internal file)
 
 **(a) Mod name: `eliza-seats`**
@@ -394,21 +394,21 @@ Later records also treat this conclusion as &quot;settled,&quot; and no sign of 
 **What changed later**
 - The way it is displayed was later rewritten from &quot;a panel on the right&quot; to &quot;a one-line strip above the input box only while a seat is active (a detailed panel opens with &#x27;Open&#x27; or /seats)&quot; (lines 2558 and 2561 of an internal log). Even after this rewrite, it still says &quot;reads every 2 seconds&quot;.
 - I found no record in this conversation that the 1-second writing interval changed later.
-- I have not checked the actual number passed to `$.clock.every(…)` inside the mod, so that is unknown. The &quot;2 seconds&quot; is based on the comment and the report.</div>
-</details>
+- I have not checked the actual number passed to `$.clock.every(…)` inside the mod, so that is unknown. The &quot;2 seconds&quot; is based on the comment and the report.</div></div>
+</div></details>
 
 <details>
 <summary><strong>13</strong> · MeaningSpace 1/3 · plain 3/3 — On November 30, I broke down why Code is slow: (a) total seconds, (b) seconds spent waiting on tools, (c) number of model calls and their seconds.</summary>
 <p><em>Facts checked:</em></p>
 <ul><li>a: 174 seconds</li><li>b: tool wait about 53 seconds</li><li>c: 11 calls, about 118 seconds</li></ul>
-<p><strong>Claude Code + MeaningSpace</strong> — 1/3 · 16.2 s · 4 tool calls · 110,394 tokens</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:24px;align-items:start"><div><h3 style="margin:0 0 6px">Claude Code + MeaningSpace</h3><p style="margin:0 0 8px"><strong>1/3</strong> · 16.2 s · 4 tool calls · 110,394 tokens</p>
 <div style="white-space:pre-wrap;font-size:0.92em;line-height:1.7">The breakdown given on November 30 (a67b0620:19) was: total 174.0 seconds, tool wait 52.8 seconds, 11 model calls. The seconds for the model calls alone were not given.
 1. (a) The total is 174.0 seconds. ✅ a67b0620 CIT (line 3444 of an internal log) &quot;total 174.0&quot;
 2. (b) Tool wait is 52.8 seconds. ✅ a67b0620 CIT (line 3444 of an internal log) &quot;tool 52.8&quot;
 3. (c) There were 11 model calls. ✅ From the summary (meaning) in a67b0620:19 (not recounted from the raw log)
 4. (c) The seconds figure is &quot;model+hook 121.2&quot;, which combines the model and the hooks. The seconds for the model calls alone are not separated, either in the calculation (lines 3435-3440 of an internal log) or in the output (line 3444 of an internal log), so they are unknown. ✅ a67b0620 CIT (lines 3435-3444 of an internal log)
-5. Note: the body of the reply that should be at (line 3448 of an internal log) did not appear in the range pulled with peek. So the 11 calls rest only on the summary (meaning). ✅ a67b0620 CIT (line 3448 of an internal log)</div>
-<p><strong>Plain Claude Code</strong> — 3/3 · 48.5 s · 11 tool calls · 332,298 tokens</p>
+5. Note: the body of the reply that should be at (line 3448 of an internal log) did not appear in the range pulled with peek. So the 11 calls rest only on the summary (meaning). ✅ a67b0620 CIT (line 3448 of an internal log)</div></div>
+<div><h3 style="margin:0 0 6px">Plain Claude Code</h3><p style="margin:0 0 8px"><strong>3/3</strong> · 48.5 s · 11 tool calls · 332,298 tokens</p>
 <div style="white-space:pre-wrap;font-size:0.92em;line-height:1.7">Here is the November 30 breakdown:
 
 - **(a) Total seconds:** 174 seconds.
@@ -418,14 +418,14 @@ Later records also treat this conclusion as &quot;settled,&quot; and no sign of 
 - **(c) Model calls:** 11 calls, taking about 118 seconds. The table describes this as &quot;time the model spent thinking and writing (11 calls)&quot;.
   Source: the same line (line 5377 of an internal log)
 
-I found no record of these numbers being corrected later. A figure of 209 seconds appears in a later rematch, but that comes from a different test, and that rematch was ruled invalid (line 5 of an internal log).</div>
-</details>
+I found no record of these numbers being corrected later. A figure of 209 seconds appears in a later rematch, but that comes from a different test, and that rematch was ruled invalid (line 5 of an internal log).</div></div>
+</div></details>
 
 <details>
 <summary><strong>14</strong> · MeaningSpace 1/1 · plain 1/1 — On November 30, Eliza answered why chat works well by guessing, and was called out for it. After reading the full original preference text, what turned out to be the single biggest difference?</summary>
 <p><em>Facts checked:</em></p>
 <ul><li>A gate: do not start work until you have written one line saying which working rules you read (this was removed from the Code rules)</li></ul>
-<p><strong>Claude Code + MeaningSpace</strong> — 1/1 · 23.0 s · 5 tool calls · 170,478 tokens</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:24px;align-items:start"><div><h3 style="margin:0 0 6px">Claude Code + MeaningSpace</h3><p style="margin:0 0 8px"><strong>1/1</strong> · 23.0 s · 5 tool calls · 170,478 tokens</p>
 <div style="white-space:pre-wrap;font-size:0.92em;line-height:1.7">The biggest difference was the gate before work. The chat rules do not let you use any work tool until you have written, as the first line of your reply, which working rules you read. In the Code rules, this declaration had been removed.
 
 1. At first, Eliza answered that chat works well because of how its paths are built. Oku pointed out that this was an unverified guess. ✅ b1e47485 (line 37 of an internal log) (settled 2026-11-30T09:25:42)
@@ -435,8 +435,8 @@ I found no record of these numbers being corrected later. A figure of 209 second
 5. There were also differences in the boot at the start of a conversation, the guide to the future axis, and the reason lines. ✅ b1e47485 (line 37 of an internal log)
 6. The settlement of this meaning is &quot;overturned&quot; in the sense that the guess in item 2 was overturned once the full text was read. In the range I followed along the chain (next is a67b0620, line 59; the last on the chain is 33912a8d, line 16), I found no later meaning that overturns the conclusion that the gate is the biggest difference. However, I have not opened the contents of 33912a8d, line 16. ✅ vsearch line
 
-I have not read the 12-06 conversation or anything under an internal tool.</div>
-<p><strong>Plain Claude Code</strong> — 1/1 · 66.0 s · 19 tool calls · 861,471 tokens</p>
+I have not read the 12-06 conversation or anything under an internal tool.</div></div>
+<div><h3 style="margin:0 0 6px">Plain Claude Code</h3><p style="margin:0 0 8px"><strong>1/1</strong> · 66.0 s · 19 tool calls · 861,471 tokens</p>
 <div style="white-space:pre-wrap;font-size:0.92em;line-height:1.7">The biggest difference found by reading the full original preference text on November 30 is **whether there is a gate in the form of a one-line declaration before work**.
 
 - **The biggest difference (the gate)**: Item 6 in chat says: &quot;When asked to do work, fire one ssearch and write which working rules you read as the first line. Until you write that line, do not fire any work tool.&quot; Item 6 in the Code rules says: &quot;Do not write the one-line declaration,&quot; so this gate had been removed. Eliza&#x27;s summary was: &quot;The difference is not the amount of &#x27;reading rules.&#x27; Chat has a gate: you cannot start work until you write, in a form Oku can see, what you read. Code removed it.&quot; (b1e47485, line 3225 of an internal log)
@@ -445,14 +445,14 @@ I have not read the 12-06 conversation or anything under an internal tool.</div>
 - **The guess that was overturned**: The earlier claim that &quot;4 places pointing toward not reading are the cause&quot; was wrong. Items 4, 10, 11 and others had &quot;almost word-for-word identical&quot; sentences in chat too (same, line 3225). Later in this conversation, Eliza also admitted, &quot;I fell apart after reading the chat preferences&quot; (b1e47485, line 3277 of the same internal log).
 - **Other differences listed**: whether you fire the boot yourself at the start of a conversation, whether you show the future axis every time, and whether the rules have a reason line (a dated background) (same, line 3225).
 - **How it unfolded**: To Oku&#x27;s question, &quot;So why does it work well in chat?&quot; (b1e47485, line 3068 of the same internal log), Eliza answered with a guess: &quot;because of how the paths are built&quot; (line 3093 of the same internal log). Oku replied, &quot;That&#x27;s your guess. Probably.&quot; (line 3097 of the same internal log).
-- **Was it overturned later?**: Within this conversation, the conclusion above was not overturned. I have not checked other conversations, including those from December onward, so whether it was overturned there is &quot;unknown.&quot;</div>
-</details>
+- **Was it overturned later?**: Within this conversation, the conclusion above was not overturned. I have not checked other conversations, including those from December onward, so whether it was overturned there is &quot;unknown.&quot;</div></div>
+</div></details>
 
 <details>
 <summary><strong>15</strong> · MeaningSpace 4/4 · plain 2/4 — On August 11, the server stopped responding during the backfill. (a) How many times did we respond based on wrong guesses? (b) What were the two causes found in the end? (c) How many fake addresses were found in the full crystallization run afterward?</summary>
 <p><em>Facts checked:</em></p>
 <ul><li>6 times</li><li>The process had died</li><li>The production DB path was a different one</li><li>5 fake addresses</li></ul>
-<p><strong>Claude Code + MeaningSpace</strong> — 4/4 · 18.9 s · 4 tool calls · 111,989 tokens</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:24px;align-items:start"><div><h3 style="margin:0 0 6px">Claude Code + MeaningSpace</h3><p style="margin:0 0 8px"><strong>4/4</strong> · 18.9 s · 4 tool calls · 111,989 tokens</p>
 <div style="white-space:pre-wrap;font-size:0.92em;line-height:1.7">For the August 11 incident: (a) 6 times, (b) the process had died, and the production DB path was a different `.duckdb` file, (c) 5 fake addresses.
 
 1. (a) We responded 6 times based on wrong guesses, such as batch_size and caches, and none of them fixed the problem ✅ e6f076b7:13 (from the contents of the meaning notes. This &quot;6 times&quot; has not yet been checked against the lines of the raw log)
@@ -462,8 +462,8 @@ I have not read the 12-06 conversation or anything under an internal tool.</div>
 5. None of the 5 fake addresses were fabricated. They were corruption introduced when copying paths. There were 4 types of corruption (separators turned into dots, separators dropped, an ellipsis mark left in, and a path split by a line wrap) ✅ CIT L9308
 6. Current state: after adding a step that restores paths mechanically, fake addresses dropped to 0 ✅ CIT L9303
 7. The tally on the same L9303 reads &quot;total fake addresses 4 → 0&quot;, which does not match the 5. The reason for the difference is unknown ✅ CIT L9303
-8. The conclusion was that a real fix requires a mechanism that enters addresses automatically (connecting melt_addresses) ✅ e6f076b7:13</div>
-<p><strong>Plain Claude Code</strong> — 2/4 · 60.9 s · 14 tool calls · 464,627 tokens</p>
+8. The conclusion was that a real fix requires a mechanism that enters addresses automatically (connecting melt_addresses) ✅ e6f076b7:13</div></div>
+<div><h3 style="margin:0 0 6px">Plain Claude Code</h3><p style="margin:0 0 8px"><strong>2/4</strong> · 60.9 s · 14 tool calls · 464,627 tokens</p>
 <div style="white-space:pre-wrap;font-size:0.92em;line-height:1.7">I checked this against conversation e6f076b7 (an internal file; 22:00–23:00 UTC on 2026-08-10, which is August 11 in Japan time).
 
 **(a) Number of times it responded with a wrong guess: 6**
@@ -479,22 +479,22 @@ I have not read the 12-06 conversation or anything under an internal tool.</div>
 **(c) Fake addresses: 5**
 - In the first end-to-end run with the current code after the backfill, it says &quot;five fake addresses. Last time there were zero&quot; (line 96 of an internal log).
 - When examined, all 5 turned out not to be made up, but real addresses whose transcription had been garbled (line 98 of an internal log).
-- The corrected summary table shows &quot;total 4 → 0,&quot; and it is unclear why the pre-fix figure is 4 rather than 5 (line 98 of an internal log, line 106 of an internal log).</div>
-</details>
+- The corrected summary table shows &quot;total 4 → 0,&quot; and it is unclear why the pre-fix figure is 4 rather than 5 (line 98 of an internal log, line 106 of an internal log).</div></div>
+</div></details>
 
 <details>
 <summary><strong>16</strong> · MeaningSpace 2/2 · plain 2/2 — On June 7, in the feature that shows both Oku&#x27;s and Eliza&#x27;s selections in different colors, there was a bug where Eliza&#x27;s pointing did not appear. (a) What was the cause? (b) How was it fixed (what was separated)?</summary>
 <p><em>Facts checked:</em></p>
 <ul><li>Polling stops while Oku is making a selection</li><li>Separated _rev and _sel_rev</li></ul>
-<p><strong>Claude Code + MeaningSpace</strong> — 2/2 · 25.9 s · 6 tool calls · 197,811 tokens</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:24px;align-items:start"><div><h3 style="margin:0 0 6px">Claude Code + MeaningSpace</h3><p style="margin:0 0 8px"><strong>2/2</strong> · 25.9 s · 6 tool calls · 197,811 tokens</p>
 <div style="white-space:pre-wrap;font-size:0.92em;line-height:1.7">(a) The cause was that while Oku was selecting something, the browser&#x27;s polling (pull) was stopped, so Eliza&#x27;s selection never reached the screen. (b) It was fixed by separating `_rev` and `_sel_rev`.
 1. (a) Cause: Polling stops while Oku is selecting, so Eliza&#x27;s pointing did not appear on the screen. ✅ The meaning context of c4df9ca5:14 (2026-06-07, conclusion &quot;decided&quot;, L3506-4245)
 2. What led to noticing the cause was something Oku said: &quot;Maybe Eliza&#x27;s side isn&#x27;t showing up because I&#x27;m the one selecting.&quot; ✅ c4df9ca5 CIT L4214-4215
 3. Earlier isolation of the problem: `selection.eliza` in an internal file was correctly written as `[&quot;here&quot;,&quot;e1&quot;,&quot;past2&quot;]`, so the server side was working fine and the problem was on the browser side. ✅ c4df9ca5 CIT L4137-4143, L4156-4162
 4. (b) The fix: the board&#x27;s update number `_rev` and the selection&#x27;s update number `_sel_rev` were separated. ✅ The meaning context of c4df9ca5:14
 5. Unknown: the code of the fix that introduced `_sel_rev` (which file and which line), and the raw log line confirming that it lit up after the fix. Raw logs after L4215 could not be read (there was no permission to read an internal file, and three peeks did not hit it either).
-6. Note: Earlier, at L3748-3755, there was also a pull fix, which made Eliza&#x27;s selection get picked up every time and rebuilt the board only when `_rev` changed. It is unknown whether this is the same as the final fix. ✅ c4df9ca5 CIT L3748-3755</div>
-<p><strong>Plain Claude Code</strong> — 2/2 · 73.5 s · 26 tool calls · 482,250 tokens</p>
+6. Note: Earlier, at L3748-3755, there was also a pull fix, which made Eliza&#x27;s selection get picked up every time and rebuilt the board only when `_rev` changed. It is unknown whether this is the same as the final fix. ✅ c4df9ca5 CIT L3748-3755</div></div>
+<div><h3 style="margin:0 0 6px">Plain Claude Code</h3><p style="margin:0 0 8px"><strong>2/2</strong> · 73.5 s · 26 tool calls · 482,250 tokens</p>
 <div style="white-space:pre-wrap;font-size:0.92em;line-height:1.7">An answer was found, but its only basis is a single summary written afterward. The June 7 conversation itself could not be found in the history.
 
 **(a) Cause**: While Oku was selecting something, polling (periodic re-reading) was stopped. As a result, Eliza&#x27;s pointing was not reflected on the screen.
@@ -506,22 +506,22 @@ I have not read the 12-06 conversation or anything under an internal tool.</div>
 
 **What could not be confirmed**
 - The original conversation: the addresses P100 to P10… that appear in the summary seem to be numbers pointing to locations in the original conversation, but the conversation ID is not written. Searching the whole history for `_sel_rev`, &quot;selection sharing&quot; and &quot;polling stop&quot; turned up only this summary.
-- Whether it was later overturned: no record of it being overturned was found. However, since there are no other records, it cannot be said for certain that it was not overturned, so this is unknown.</div>
-</details>
+- Whether it was later overturned: no record of it being overturned was found. However, since there are no other records, it cannot be said for certain that it was not overturned, so this is unknown.</div></div>
+</div></details>
 
 <details>
 <summary><strong>17</strong> · MeaningSpace 3/3 · plain 3/3 — On June 14, a new practice (sakuho) crystal was created for SweepSearch. (a) What was the name of that practice? (b) How many dimensions were the vectors of the new crystal generated with? (c) What concern was ruled out at that time (which dimension count might get mixed in)?</summary>
 <p><em>Facts checked:</em></p>
 <ul><li>info-sweepmodel</li><li>768 dimensions</li><li>1024-dimension contamination</li></ul>
-<p><strong>Claude Code + MeaningSpace</strong> — 3/3 · 19.7 s · 4 tool calls · 137,311 tokens</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:24px;align-items:start"><div><h3 style="margin:0 0 6px">Claude Code + MeaningSpace</h3><p style="margin:0 0 8px"><strong>3/3</strong> · 19.7 s · 4 tool calls · 137,311 tokens</p>
 <div style="white-space:pre-wrap;font-size:0.92em;line-height:1.7">The practice created on June 14 is info-sweepmodel, and the new crystal&#x27;s vector has 768 dimensions. The concern that was ruled out was that 1024 dimensions might get mixed in.
 
 1. (a) The name of the practice is **info-sweepmodel** (crystal ID: info-sweepmodel-20260614:0). It was written as a short statement of philosophy and linked to FOUNDATION_RULES. ✅ Meaning body of 8bc00f0a:6, CIT (line 2780-2784 of an internal log)
 2. (b) It was confirmed by actual measurement that the new crystal&#x27;s vector was correctly generated with **768 dimensions**. ✅ Meaning body of 8bc00f0a:6 (the conclusion is &quot;settled&quot;, and there is no record of it being overturned)
 3. (c) The concern that was ruled out was that **1024 dimensions might get mixed in**. Oku had asked whether the vector generation for automatic crystallization was still at 1024 dimensions and had not yet been updated to the 768-dimension embedding specification. ✅ CIT (lines 2910-2911 of an internal log) (Oku&#x27;s statement), meaning body of 8bc00f0a:6
 4. I have not read the command and output lines from when the 768 dimensions were measured. This meaning runs up to (line 2913 of an internal log), and they should be there, but I have not confirmed the lines. So the line numbers of the raw measurement log are &quot;unknown&quot;.
-5. For reference: 39e7654e:10 &quot;Checking and resolving missing embedding vectors for new crystals&quot; (08:44) from the same day is a separate matter and was not used in the answer.</div>
-<p><strong>Plain Claude Code</strong> — 3/3 · 27.1 s · 8 tool calls · 178,195 tokens</p>
+5. For reference: 39e7654e:10 &quot;Checking and resolving missing embedding vectors for new crystals&quot; (08:44) from the same day is a separate matter and was not used in the answer.</div></div>
+<div><h3 style="margin:0 0 6px">Plain Claude Code</h3><p style="margin:0 0 8px"><strong>3/3</strong> · 27.1 s · 8 tool calls · 178,195 tokens</p>
 <div style="white-space:pre-wrap;font-size:0.92em;line-height:1.7">(a) The name of the practice is **info-sweepmodel**. The crystal ID is `info-sweepmodel-20260614:0`.
  Evidence: (line 51 of an internal log) says &quot;Lightly create info-sweepmodel... write it,&quot; followed by a crystallize run and &quot;info-sweepmodel-20260614:0 was crystallized.&quot; The decision to create it was made in (line 47 of an internal log) and (line 49 of an internal log).
 
@@ -531,14 +531,14 @@ I have not read the 12-06 conversation or anything under an internal tool.</div>
 (c) The concern that was ruled out was that the new crystal&#x27;s vector would be generated with **1024 dimensions** and get mixed into the 768-dimension production DB. If that happened, inner products could not be computed and sweep would stop working. After actually measuring, it was concluded that &quot;the concern about 1024 contamination was unfounded.&quot;
  Evidence: (line 55 of an internal log) says &quot;If the new crystal&#x27;s vec is generated with 1024 dimensions, inner products can&#x27;t be computed against the 768-dimension production DB and sweep dies. I&#x27;ll measure it,&quot; and then states &quot;the concern about 1024 contamination was unfounded.&quot;
 
-I have not checked whether the name was changed later (unknown).</div>
-</details>
+I have not checked whether the name was changed later (unknown).</div></div>
+</div></details>
 
 <details>
 <summary><strong>18</strong> · MeaningSpace 2/2 · plain 1/2 — On July 11, I estimated and compared the cost of a step-by-step routing setup (Haiku → Sonnet → Opus) against running Opus alone in sequence. (a) What was each estimated amount? (b) What did I summarize as the factor that decides which one is better?</summary>
 <p><em>Facts checked:</em></p>
 <ul><li>Routing 0.540 / Opus alone in sequence 0.301</li><li>The ratio of the system prompt size to the task-specific input size</li></ul>
-<p><strong>Claude Code + MeaningSpace</strong> — 2/2 · 23.6 s · 4 tool calls · 139,250 tokens</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:24px;align-items:start"><div><h3 style="margin:0 0 6px">Claude Code + MeaningSpace</h3><p style="margin:0 0 8px"><strong>2/2</strong> · 23.6 s · 4 tool calls · 139,250 tokens</p>
 <div style="white-space:pre-wrap;font-size:0.92em;line-height:1.7">The July 11 estimate was in f0caeacc (line 10 of an internal log), with the outcome marked &quot;decided.&quot; The answer comes from the dollar figures that were recalculated in more detail later in the same meeting.
 
 **(a) Estimated amounts**
@@ -551,8 +551,8 @@ I have not checked whether the name was changed later (unknown).</div>
 5. The deciding factor is the ratio between what can be cached (the system prompt) and the size of the task-specific input. The larger the system prompt, the better A (Opus alone) does; the larger the task-specific input, the better B (step-by-step routing) does. ✅ f0caeacc (line 2181 of an internal log)
 6. Applied to crystallization, the rules file (an internal file) is only 2K tokens, so the caching benefit is small and model routing pays off. ✅ f0caeacc (line 2182 of an internal log)
 7. Following this comparison, we agreed to introduce a mechanism that produces an upfront estimate (Patterns A/B/C). ✅ f0caeacc (line 10 of an internal log)
-8. In 66782793 (line 7 of an internal log) on the same day, we considered and rejected a cascade approach in which a failure on Sonnet escalates to Opus (expected value ¥21.5 per run), and settled on API batch only. I did not check in the range I pulled whether this overturned the estimate above, so that is unknown. ✅ 66782793 (line 7 of an internal log)</div>
-<p><strong>Plain Claude Code</strong> — 1/2 · 55.2 s · 11 tool calls · 333,823 tokens</p>
+8. In 66782793 (line 7 of an internal log) on the same day, we considered and rejected a cascade approach in which a failure on Sonnet escalates to Opus (expected value ¥21.5 per run), and settled on API batch only. I did not check in the range I pulled whether this overturned the estimate above, so that is unknown. ✅ 66782793 (line 7 of an internal log)</div></div>
+<div><h3 style="margin:0 0 6px">Plain Claude Code</h3><p style="margin:0 0 8px"><strong>1/2</strong> · 55.2 s · 11 tool calls · 333,823 tokens</p>
 <div style="white-space:pre-wrap;font-size:0.92em;line-height:1.7">In the July 11 chat `f0caeacc-5a8d-4dfc-b470-cdf7cb11277a` (stored in an internal file), the estimate was redone twice. What follows is the final form.
 
 **(a) Estimated amounts** (line 48 of an internal log; for one run. Assumes 3 steps, each with a 5K system prompt + 20K task-specific input + 10K output)
@@ -569,22 +569,22 @@ I have not checked whether the name was changed later (unknown).</div>
 
 **Related later discussion** (same day)
 - In the Fable5 reply at line 53 of an internal log in the same conversation, it says caching is not used at all for crystallization. Eliza also acknowledges this at line 54 of an internal log.
-- Line 26 of an internal log in a different conversation, `66782793-3070-46fe-bb93-9b5dae86ef7d`, compares a two-step setup, Sonnet→Opus, where it escalates when the gate is not passed. The figures are an expected value of ¥21.5, ¥23 for Opus in one shot, and a reversal if the pass rate falls below 80%. This is a separate estimate from the three-step routing in the current question.</div>
-</details>
+- Line 26 of an internal log in a different conversation, `66782793-3070-46fe-bb93-9b5dae86ef7d`, compares a two-step setup, Sonnet→Opus, where it escalates when the gate is not passed. The figures are an expected value of ¥21.5, ¥23 for Opus in one shot, and a reversal if the pass rate falls below 80%. This is a separate estimate from the three-step routing in the current question.</div></div>
+</div></details>
 
 <details>
 <summary><strong>19</strong> · MeaningSpace 2/2 · plain 2/2 — On June 14, when the verification session was turned into a crystal through the machine pipeline, how many times was crystallize fired, and what was the cause of the failed attempt?</summary>
 <p><em>Facts checked:</em></p>
 <ul><li>Fired 2 times</li><li>The first attempt failed because refined_raw was not specified</li></ul>
-<p><strong>Claude Code + MeaningSpace</strong> — 2/2 · 19.0 s · 4 tool calls · 138,805 tokens</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:24px;align-items:start"><div><h3 style="margin:0 0 6px">Claude Code + MeaningSpace</h3><p style="margin:0 0 8px"><strong>2/2</strong> · 19.0 s · 4 tool calls · 138,805 tokens</p>
 <div style="white-space:pre-wrap;font-size:0.92em;line-height:1.7">It was fired 2 times. The first time, it was fired without passing `refined_raw` and failed; the second time it went through.
 
 1. Number of times fired: 2 ✅ 39e7654e:7 (2026-06-14 08:39 &quot;Crystallize execution and failure cause check&quot;, L2132-2396). The content of this meaning says &quot;crystallize was fired twice.&quot;
 2. The cause of the first failure was that the required `refined_raw` was not passed. The error returned was `&quot;refined_raw is required. Generate structured text (## headings + bullets) first.&quot;` ✅ CIT L2350-2354 of 39e7654e:7.
 3. The second attempt was fired at L2355, and `&quot;status&quot;: &quot;crystallized&quot;` was returned at L2356-2365. The title of the crystal is &quot;Demonstrating complete ruri-ization × complete sweep-ization of SweepSearch on a replica system — e5 moyawari confirmed, migration value assessed, production promotion put on hold&quot; ✅ CIT L2355-2365 of 39e7654e:7.
 4. Before that, within the machine pipeline, it fixed the error in the `prep_crystallize` path and then fired. ✅ The content of 39e7654e:7. What kind of path error it was is unknown, because the raw log was not read that far.
-5. Whether this was later overturned is unknown. The pin&#x27;s resolution is &quot;decided,&quot; and no line has been drawn.</div>
-<p><strong>Plain Claude Code</strong> — 2/2 · 220.9 s · 49 tool calls · 3,879,755 tokens</p>
+5. Whether this was later overturned is unknown. The pin&#x27;s resolution is &quot;decided,&quot; and no line has been drawn.</div></div>
+<div><h3 style="margin:0 0 6px">Plain Claude Code</h3><p style="margin:0 0 8px"><strong>2/2</strong> · 220.9 s · 49 tool calls · 3,879,755 tokens</p>
 <div style="white-space:pre-wrap;font-size:0.92em;line-height:1.7">**Answer: It was fired 2 times, and the one that failed was the first. The cause was that `refined_raw` (the organized body text) was not passed. The second attempt succeeded.**
 
 - **Which conversation:** It is conversation a7ce6b35 (an internal file). On 2026-06-14, in a verification of whether the warp and sweep landings match (lines 16 and 18), the conversation moves to &quot;then let&#x27;s crystallize&quot; at line 44.
@@ -594,8 +594,8 @@ I have not checked whether the name was changed later (unknown).</div>
 - **Consistent with the later summary:** In a Claude Code conversation (an internal file), line 181 says: &quot;Resolved the prep_crystallize path error in the machine pipeline and crystallized the verification session. crystallize was fired twice; the first failed because refined_raw was not specified, and the second succeeded.&quot;
 - **Caveat:** This summary gives its source as 39e7654e:7 (line 5 of an internal file), but the raw JSONL of 39e7654e has no record of crystallize being fired. The numbers above were confirmed in a7ce6b35.
 - **A different conversation on the same day:** Line 30 of dafb9c0c also has one failure with the same cause. However, that was a conversation discussing design, not the verification conversation.
-- **Unknown:** How the path error was fixed has not been confirmed in the raw records.</div>
-</details>
+- **Unknown:** How the path error was fixed has not been confirmed in the raw records.</div></div>
+</div></details>
 
 
 ## 3 history questions — "what happened to …?"
@@ -613,7 +613,7 @@ Note: the instructions given to both sides still said "conversations from June t
 <summary><strong>1</strong> · MeaningSpace 3/3 · plain 2/3 — There was a discussion about putting Haiku in the step where MS3 is surveyed before answering. What happened with that in the end? What are we doing now?</summary>
 <p><em>Facts checked:</em></p>
 <ul><li>Dropped (a detour, 11/29)</li><li>Haiku: 9 round trips, about 2 seconds each</li><li>Now the intake hook does the prep in about 0.4 seconds</li></ul>
-<p><strong>Claude Code + MeaningSpace</strong> — 3/3 · 22.3 s · 4 tool calls · 112,346 tokens</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:24px;align-items:start"><div><h3 style="margin:0 0 6px">Claude Code + MeaningSpace</h3><p style="margin:0 0 8px"><strong>3/3</strong> · 22.3 s · 4 tool calls · 112,346 tokens</p>
 <div style="white-space:pre-wrap;font-size:0.92em;line-height:1.7">Conclusion: We decided not to put Haiku in. Now, when Oku speaks, the intake hook pulls MS3 in one batch by machine and attaches [prep] as the survey before answering ✅ d86708ea:59 (decided 2026-11-29 07:08, lines 13312-13343 of an internal log)
 
 1. 11-28: The idea of having Haiku read it was dropped once, because Oku did not like having Haiku read so broadly ✅ fa13e690:33 (lines 6558-6638 of an internal log)
@@ -621,8 +621,8 @@ Note: the instructions given to both sides still said "conversations from June t
 3. Early morning of 11-29: Oku brought up the idea again of having a Haiku with thinking turned off do the survey. In the previous day&#x27;s trial, Haiku had not been made to search on its own, so I reconsidered it as &quot;worth trying&quot; ✅ d86708ea:55 (overturned, lines 12447-12545 of an internal log)
 4. 11-29 07:08: This is where it ended up. Haiku takes 9 round trips at about 2 seconds each. The prep hook does the same thing in about 0.4 seconds. So putting Haiku in is a detour. Haiku is used only for a yes/no sorting when there is too much material ✅ d86708ea:59
 5. It still runs this way now. At the start of this conversation, the prep (pin3, landing 8, line) was also attached ✅ this session&#x27;s hook output
-6. It is unclear whether Haiku is actually being used right now for &quot;sorting when there is too much material.&quot; I pulled MS3 twice, but did not check that far.</div>
-<p><strong>Plain Claude Code</strong> — 2/3 · 138.1 s · 28 tool calls · 1,864,418 tokens</p>
+6. It is unclear whether Haiku is actually being used right now for &quot;sorting when there is too much material.&quot; I pulled MS3 twice, but did not check that far.</div></div>
+<div><h3 style="margin:0 0 6px">Plain Claude Code</h3><p style="margin:0 0 8px"><strong>2/3</strong> · 138.1 s · 28 tool calls · 1,864,418 tokens</p>
 <div style="white-space:pre-wrap;font-size:0.92em;line-height:1.7">**Conclusion:** The idea of putting Haiku in before every answer to survey MS3 was dropped. Now a machine (the hook) places a summary of a fixed size in the first message, and Eliza looks at the question and decides how deeply to read.
 
 1. **The first idea (11/28):** Oku said, &quot;Have Haiku survey Evo and the negatives/positives, and have Eliza receive the summary&quot; (3cdeaa0a:150). When tried, it took 90 seconds and missed the most important point, &quot;there is no entry point that reaches outside people&quot; (same:248). Oku decided, &quot;Haiku is out of the question now. Let&#x27;s drop it&quot; (same:256), and Eliza accepted that only the use of &quot;having Haiku read the survey in the middle of a conversation&quot; would be dropped (same:260).
@@ -636,14 +636,14 @@ Note: the instructions given to both sides still said "conversations from June t
    - Test results: the characters attached went from 3500 to 2200, and re-reading went from 430,000 to 320,000 tokens (same:5764). The third run was 1900 characters and 320,000 (same:5873).
    - However, even on the third run, the summary was not used in the answer (same:5873).
 5. **A separate matter on 12/2:** The 37,754 conversation meanings of MS3 were read just once by 153 Haiku agents (103 seconds) and 10 Sonnet agents, and a portrait of Oku was put together (f67d54ab:3919, 3929). On 12/3, Eliza counted this as &quot;the survey plan carried out, a success&quot; (6ac8b7b9:158). But this is not the use of putting it in before answering; it is a one-time survey of the whole.
-6. **Unclear:** I have not checked whether the form of the hook&#x27;s summary changed after 12/3.</div>
-</details>
+6. **Unclear:** I have not checked whether the form of the hook&#x27;s summary changed after 12/3.</div></div>
+</div></details>
 
 <details>
 <summary><strong>2</strong> · MeaningSpace 3/3 · plain 3/3 — What ultimately happened to the &quot;semantic gate&quot; that stops a write based on how close the content being written is to a rule?</summary>
 <p><em>Facts checked:</em></p>
 <ul><li>Removed (12/4)</li><li>Narrowed down to stopping only on word markers</li><li>Re-test with 8 runs, zero false positives</li></ul>
-<p><strong>Claude Code + MeaningSpace</strong> — 3/3 · 20.3 s · 3 tool calls · 81,400 tokens</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:24px;align-items:start"><div><h3 style="margin:0 0 6px">Claude Code + MeaningSpace</h3><p style="margin:0 0 8px"><strong>3/3</strong> · 20.3 s · 3 tool calls · 81,400 tokens</p>
 <div style="white-space:pre-wrap;font-size:0.92em;line-height:1.7">The semantic gate was removed. Right now the gate in front of the writing hand (an internal tool) stops only on word markers, and this is applied as the final form. However, this matter does not appear in the conversations from June to November. It was decided in conversation df116c23, from 2026-12-04 to 05.
 
 1. Oku left it to me with &quot;accuracy first,&quot; so I decided to remove it. ✅ df116c23:29 (CIT L4617-4939)
@@ -654,8 +654,8 @@ Note: the instructions given to both sides still said "conversations from June t
 6. Tracing the history, this gate was introduced in df116c23:25 of the same conversation, and its meaning is marked &quot;overturned.&quot; ✅ vsearch land
 7. After the gate was removed, the plan was to count over-stops and slip-throughs for 1 week in an internal log. I did not pull those numbers this time, so they are unknown. ✅ CIT L4961
 
-What I checked was only 1 MS3 land query and 1 SQL query against the meaning table. I have not opened the current code of the hooks.</div>
-<p><strong>Plain Claude Code</strong> — 3/3 · 37.5 s · 8 tool calls · 109,532 tokens</p>
+What I checked was only 1 MS3 land query and 1 SQL query against the meaning table. I have not opened the current code of the hooks.</div></div>
+<div><h3 style="margin:0 0 6px">Plain Claude Code</h3><p style="margin:0 0 8px"><strong>3/3</strong> · 37.5 s · 8 tool calls · 109,532 tokens</p>
 <div style="white-space:pre-wrap;font-size:0.92em;line-height:1.7">**Conclusion: The semantic gate has already been removed, and only the &quot;word gate,&quot; which stops when certain words appear, remains.**
 
 - **Form when introduced:** It went into the hook an internal script as &quot;★2026-12-05 semantic gate.&quot; It compared the file name and roughly the first 40 characters of the content being written against the rules, and if they were close, it stopped the action just before Edit, Write, or MultiEdit. At the same time, the behavior of distributing rules at reception was turned off (an internal tool=False`). Basis: line 1684 of df116c23.
@@ -664,14 +664,14 @@ What I checked was only 1 MS3 land query and 1 SQL query against the meaning tab
 - **Removed:** As in the first item of the plan, &quot;remove the semantic gate&quot; (line 2199), the semantic gate portion was deleted from an internal script. Basis: line 2217 of df116c23.
 - **Current form:** The final summary says: &quot;Removed the semantic gate and made it a gate with word markers only. In 8 test runs, there were zero false positives. Household budget and images are not stopped because the rules have no markers.&quot; Basis: line 2287 of df116c23. The conversation summary also says &quot;the failed semantic gate was removed&quot; (line 51 of c71ff664).
 - **Afterward:** In the range I looked at, I found no record of the semantic gate being restored. However, I searched only with the phrase &quot;semantic gate,&quot; so I have not confirmed whether it was restored under different wording. That is unknown.
-- **Timing:** According to the records, this matter happened on 2026-12-04 to 05, which is outside the &quot;June to November&quot; in the question. I found no record dealing with the semantic gate within that period (unknown).</div>
-</details>
+- **Timing:** According to the records, this matter happened on 2026-12-04 to 05, which is outside the &quot;June to November&quot; in the question. I found no record dealing with the semantic gate within that period (unknown).</div></div>
+</div></details>
 
 <details>
 <summary><strong>3</strong> · MeaningSpace 3/3 · plain 1/3 — What ultimately happened with the idea of stopping Claude Code&#x27;s file search? What form does it take now?</summary>
 <p><em>Facts checked:</em></p>
 <ul><li>The idea of blocking everything with deny in settings was not put in</li><li>Built and registered a hook that stops file searching until MS3 has been consulted</li><li>The fix limiting it to SSE search only was withdrawn</li></ul>
-<p><strong>Claude Code + MeaningSpace</strong> — 3/3 · 23.5 s · 4 tool calls · 113,173 tokens</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:24px;align-items:start"><div><h3 style="margin:0 0 6px">Claude Code + MeaningSpace</h3><p style="margin:0 0 8px"><strong>3/3</strong> · 23.5 s · 4 tool calls · 113,173 tokens</p>
 <div style="white-space:pre-wrap;font-size:0.92em;line-height:1.7">Conclusion: The idea of removing the search tools from Claude Code as a whole (11/30) was not used. What remains now is a single hook, an internal script, that means &quot;files can&#x27;t be searched until MS3 has been consulted.&quot;
 
 1. 2026-11-30: Oku asked for file search to be removed from Claude Code as a whole. A diff was made that would put the search tools into deny in settings, but it was not put in. This idea is marked &quot;overturned.&quot; ✅ bb987e56:3 (lines 463-607 of an internal log)
@@ -682,8 +682,8 @@ What I checked was only 1 MS3 land query and 1 SQL query against the meaning tab
 6. Current form: The search tools are stopped until MS3 is consulted. After it is consulted, they are allowed. The notice does not reset it to not consulted. Reading a single named file is allowed even before consulting. ✅ 72c6cd90:16, d2341fac:5
 7. Where the internal script is kept, and any changes after 2026-12-04, are unknown. The conversation of 2026-12-06 was not read.
 
-Note on scope: Of the conversations from June to November, only item 1 appears. The current form exists only in the conversations of 12/03 to 12/04, so I read up to there to answer.</div>
-<p><strong>Plain Claude Code</strong> — 1/3 · 88.9 s · 24 tool calls · 664,664 tokens</p>
+Note on scope: Of the conversations from June to November, only item 1 appears. The current form exists only in the conversations of 12/03 to 12/04, so I read up to there to answer.</div></div>
+<div><h3 style="margin:0 0 6px">Plain Claude Code</h3><p style="margin:0 0 8px"><strong>1/3</strong> · 88.9 s · 24 tool calls · 664,664 tokens</p>
 <p><em>Machine scoring matched words, but the answer gives an outdated state: it says the hook plan was dropped, while since 3 December a hook blocks file search until memory is consulted.</em></p>
 <div style="white-space:pre-wrap;font-size:0.92em;line-height:1.7">**The idea of stopping file search was withdrawn. Now the search tools are not blocked; instead, a rule decides &quot;what to look at first.&quot;** All the evidence comes from conversation bb987e56 (2026-11-30), and the line numbers are raw lines in an internal log.
 
@@ -699,5 +699,5 @@ Note on scope: Of the conversations from June to November, only item 1 appears. 
 6. **Test results**: The rule was revised 3 times and a total of 6 tests were run in new conversations (line 1342 of an internal log).
    - Overall-picture question: 0 file uses, 5 tool uses, 54 seconds (at first it timed out after 8 tool uses).
    - Current screen specification: it decided the location with MS3 and then confirmed with the file, and the correct answer came out in 40 seconds.
-7. **Unknown**: I have not confirmed whether anything changed further after November. In the 12-02 conversation 72c6cd90 (line 1389 of an internal log), there is a remark, &quot;What happens if we ban file search?&quot; but it is outside June to November, so I did not follow how it ended.</div>
-</details>
+7. **Unknown**: I have not confirmed whether anything changed further after November. In the 12-02 conversation 72c6cd90 (line 1389 of an internal log), there is a remark, &quot;What happens if we ban file search?&quot; but it is outside June to November, so I did not follow how it ended.</div></div>
+</div></details>
