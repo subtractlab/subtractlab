@@ -95,6 +95,21 @@ Search now reads a nightly Parquet copy of the meaning layer instead of the data
 
 **Multi-user: tested with agents, not yet with people.** Treating each AI agent as one user, a second agent worked on the same host alongside the first — reading memory and editing code — and passed three runs in a row. The 5-reader test ran the read path as five processes, not five full agents. Writes are serialized by one host, so we expect human users to work the same way; that is not tested yet. Details: [github.com/subtractlab/meaningspace](https://github.com/subtractlab/meaningspace). Paper (preprint, v0.2): [doi.org/10.5281/zenodo.24388335](https://doi.org/10.5281/zenodo.24388335).
 
+## December 2026: measured against plain Claude Code
+
+For this test we ran MeaningSpace as a memory layer inside Claude Code, and compared it with Claude Code on its own. We asked both the same 19 questions about how MeaningSpace itself was built between June and November 2026. Same model (Claude Opus 5.5, medium effort), one run per question.
+
+| 19 questions, one run each | Plain Claude Code | Claude Code + MeaningSpace |
+|---|---|---|
+| Correct (52 checked facts) | 32 (62%) | 50 (96%) |
+| Time, all questions | 1,670 s | 424 s |
+| Tool calls | 469 | 92 |
+| Tokens read and written | 22.0 M | 3.1 M |
+
+**How it was set up.** Plain Claude Code ran in an isolated folder that held only its own conversation logs (JSONL), with Glob, Grep and Read, no settings, hooks or MCP, billed through the API. The MeaningSpace run used the same model with MeaningSpace's memory tools. Each answer was scored against facts we checked in the raw conversation logs.
+
+**Limits.** We wrote the questions ourselves, from our own history, and ran each once. Next we will add questions asked off the cuff and repeat the runs.
+
 ## Architecture
 
 One conversation window. Behind it, MeaningSpace — a proprietary environment built and run by SubtractLab. Not Claude Code, not Codex, not an IDE plugin. Inside it the AI partner (internally called Eliza) remembers, searches, builds and checks its own work.
