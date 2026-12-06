@@ -57,5 +57,11 @@ The confirmed date of each mechanism's design, implementation and proof. Source:
 | 2026-11-20 | **Design records archived with DOIs** — The four design records were archived on Zenodo with DOIs under the author's ORCID iD (0009-0003-9251-8455), licensed CC BY 4.0: [meaningspace](https://doi.org/10.5281/zenodo.24388284), [ai-native-groupware](https://doi.org/10.5281/zenodo.24388287), [progress-map](https://doi.org/10.5281/zenodo.24388289), [threshold-skills](https://doi.org/10.5281/zenodo.24388291). |
 | 2026-11-20 | **Paper preprint published** — "MeaningSpace: Keep Every Word, Load Only the Meaning" (v0.2, not peer reviewed) published on Zenodo: [10.5281/zenodo.24388335](https://doi.org/10.5281/zenodo.24388335). It reports the Parquet read layer, time-aware retrieval results and the first test with agents as users. |
 
+## Era 6 — MeaningSpace as memory for Claude Code
+| Date | Event |
+|---|---|
+| 2026-11-23 | **MeaningSpace moves onto Claude Code** — The AI partner now runs inside Claude Code, and MeaningSpace becomes its memory. Each turn, hooks bring in the relevant past, and memory is searched with MeaningSpace's tools instead of by reading files. In a first test on five questions about past decisions, MeaningSpace answered 89% correctly against 59% without it, with about 60% less time and fewer tool calls. |
+| 2026-12-06 | **Measured against plain Claude Code — all three KPIs up** — 19 questions about how MeaningSpace itself was built, same model. Accuracy went from 62% to 96%, time to about a quarter, tokens to about a seventh, and tool calls to about a fifth. Every question and both answers: [19 questions, every answer](meaningspace-benchmark-2026-12.html). |
+
 ---
 *Every addition is dated by its commit. Evidence that entries were not altered: git history, GitHub Pages deploy records and search-engine index dates.*
