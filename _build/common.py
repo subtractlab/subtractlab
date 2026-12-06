@@ -23,8 +23,9 @@ def ld(*objs):
     return "\n".join('<script type="application/ld+json">%s</script>' % json.dumps(o, ensure_ascii=False) for o in objs)
 
 
-NAV = [("/#how", "How it is built"), ("/#architectures", "Architectures"), ("/history.html", "Timeline"),
-       ("/#writing", "Writing"), ("/about.html", "About")]
+# 2026-12-07 Oku「トップから一瞬で行けるように」: 本命の MeaningSpace と測った結果を上に出す
+NAV = [("/meaningspace.html", "MeaningSpace"), ("/meaningspace-benchmark-2026-12.html", "Results"), ("/architecture.html", "Architecture"),
+       ("/history.html", "Timeline"), ("/#writing", "Writing"), ("/about.html", "About")]
 
 
 def header(cur=""):
@@ -47,13 +48,14 @@ CIT = ('{% if page.citation_title %}<meta name="citation_title" content="{{ page
        '<meta name="citation_pdf_url" content="{{ site.url }}{{ page.citation_pdf }}">{% endif %}')
 
 FOOT = ('<footer class="sl-foot"><div class="wrap">'
-        '<div class="row"><a href="/meaningspace.html">MeaningSpace</a><a href="/3gravity.html">3Gravity</a><a href="/qis.html">QIS</a>'
-        '<a href="/ARCHITECTURE.html">Architecture</a><a href="/products.html">Products</a><a href="/faq.html">FAQ</a>'
+        '<div class="row"><a href="/meaningspace.html">MeaningSpace</a><a href="/meaningspace-benchmark-2026-12.html">Results</a>'
+        '<a href="/architecture.html">Architecture</a><a href="/papers/meaningspace.html">Paper</a><a href="/3gravity.html">3Gravity</a>'
+        '<a href="/ARCHITECTURE.html">3Gravity Architecture</a><a href="/products.html">Products</a><a href="/faq.html">FAQ</a>'
         '<a href="/history.html">Timeline</a><a href="/about.html">About</a></div>'
         '<div class="row"><a href="https://note.com/subtractlab">note</a><a href="https://x.com/subtractlabo">X</a>'
         '<a href="https://www.youtube.com/@SUBTRACTLAB">YouTube</a><a href="https://github.com/subtractlab">GitHub</a><a href="https://orcid.org/0009-0003-9251-8455">ORCID</a></div>'
-        '<div>Contact: send a message to <a href="https://x.com/subtractlabo">@subtractlabo on X</a></div>'
-        '<div>Developed by <a href="/about.html">Koji Okuda (奥田剛司)</a> · SubtractLab · © 2024–2026 Koji Okuda / SubtractLab.</div>'
+        '<div>Contact: send a message to @subtractlabo on X</div>'
+        '<div>Developed by Koji Okuda (奥田剛司) · SubtractLab · © 2024–2026 Koji Okuda / SubtractLab.</div>'
         '</div></footer>')
 
 JS = '<script src="/assets/js/sl-motion.js" defer></script>'

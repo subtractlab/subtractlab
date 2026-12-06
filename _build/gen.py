@@ -104,7 +104,9 @@ def build_index(hist):
              '<h1>The AI’s workspace.<wbr> The human is the guest.</h1><div class="golden">'
              '<div class="reveal" data-motion>'
              '<p class="lead">Subtract, don’t add. Keep every word of every conversation, and carry only the meaning. This is the lab of Koji Okuda, who builds MeaningSpace — a semantic memory for working with AI.</p>'
-             '<p class="en">奥田剛司 · Koji Okuda</p></div>'
+             '<p class="en">奥田剛司 · Koji Okuda</p>'
+             '<p style="margin-top:21px"><b>New, December 2026:</b> measured against plain Claude Code — 96% vs 90% accuracy, 70% less time, 82% fewer tokens. '
+             '<a href="/meaningspace-benchmark-2026-12.html">Read every answer</a></p></div>'
              '<div class="frame">' + HERO_SVG + '</div></div></div></section>')
     p.append('<section class="wrap"><div class="stats reveal" data-motion>'
              '<div class="stat"><b>4,722</b><span>conversations since February 2023 (ChatGPT 1,567, Claude 3,100+ and more)</span></div>'
@@ -138,7 +140,7 @@ def build_index(hist):
              '<div class="golden"><div><h2 class="display">Subtract,<br>and meaning remains.</h2>'
              '<p class="lead">Keep every word. Carry only the meaning. That is MeaningSpace.</p>'
              '<p>Everything lives in one local DuckDB file, so a single query walks from meaning to section, to the original line, to a file, to the reason it changed.</p>'
-             '<p><a href="/meaningspace.html">MeaningSpace in detail</a>　<a href="/3gravity.html">3Gravity</a>　<a href="/qis.html">QIS</a>　<a href="/architecture.html">Architecture</a></p></div>'
+             '<p><a href="/meaningspace.html">MeaningSpace in detail</a>　<a href="/meaningspace-benchmark-2026-12.html">Measured results</a>　<a href="/architecture.html">Architecture</a>　<a href="/papers/meaningspace.html">Paper</a></p></div>'
              f'<div class="cards">{cs}</div></div></section>')
     how_svg = ('<svg viewBox="0 0 1000 618" role="img" aria-labelledby="hw-t hw-d" data-motion>'
                '<title id="hw-t">How the work is done without Claude Code or Codex</title>'
@@ -180,7 +182,13 @@ def build_index(hist):
              '<div class="reveal" data-motion><p class="lead">The AI holds the context and the data. It carries them and keeps them in order. What is left for people is thinking what no one has thought yet.</p>'
              '<p>The argument is written up on note (in Japanese): <a href="https://note.com/subtractlab/n/n343073a76259">Organizations are made of context and data</a></p></div></div></section>')
     ns = "".join(li(d, t, u, "in Japanese") for d, t, u in NOTES)
-    hs = "".join(li(e["d"], e["t"], "/history.html") for e in recent)
+    # 2026-12-07: 項目ごとに行き先を分ける（本文の最初のリンクがあればそこへ。無ければ年表）
+    import re as _re
+    def _dest(e):
+        m = _re.search(r"\]\(([^)]+)\)", e.get("b", ""))
+        u = m.group(1) if m else "/history.html"
+        return u if u.startswith("http") or u.startswith("/") else "/" + u
+    hs = "".join(li(e["d"], e["t"], _dest(e)) for e in recent)
     p.append('<section class="wrap beat" id="writing"><div class="golden">'
              '<div><div class="mark"><i></i>Writing and talks</div>'
              '<p><a href="https://note.com/subtractlab">note</a>　<a href="https://www.youtube.com/@SUBTRACTLAB">YouTube</a>　<a href="https://x.com/subtractlabo">X</a></p>'
