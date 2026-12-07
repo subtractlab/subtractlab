@@ -69,6 +69,7 @@ Inspired by Leidy Klotz's research on subtraction bias (Nature, 2021) — humans
 - **Note**: [note.com/subtractlab](https://note.com/subtractlab)
 - **Paper**: [doi.org/10.5281/zenodo.24388335](https://doi.org/10.5281/zenodo.24388335)
 - **ORCID**: [0009-0003-9251-8455](https://orcid.org/0009-0003-9251-8455)
+- **Contact**: subtractlabo [at] gmail.com
 
 ## Explore the Concepts
 
