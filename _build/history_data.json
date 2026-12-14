@@ -244,5 +244,63 @@
     "b": "Questions about how MeaningSpace itself was built, same model, both run inside Claude Code. Plain Claude Code read only raw conversation logs (JSONL) as files. On 19 fact questions: accuracy 90% → 96%; speed 70% less (66 s to 20 s per question); eco-token: tokens 82% less. On 3 \"what happened to …?\" questions, accuracy 67% → 100%. This compares two setups on Claude Code; it is not a comparison with the earlier chat-based MeaningSpace. Every question and both answers: [every answer, side by side](meaningspace-benchmark-2026-12.html)."
    }
   ]
+ },
+ {
+  "era": "Lineage — MS1 to MS4",
+  "evs": [
+   {
+    "major": false,
+    "d": "2025-10",
+    "t": "MS1 — a meaning space you could see in 3D",
+    "b": "The first working form, running by 2025-10-19 at the latest: conversations kept in a SQLite database, each given coordinates in a meaning space and drawn as a 3D view in the browser. SQLite later proved too slow for the way the AI searched it."
+   },
+   {
+    "major": false,
+    "d": "2026-01-02",
+    "t": "MS2 — the crystal database on DuckDB",
+    "b": "The memory moved to DuckDB, and the first crystal was written on this day. Conversations were stored as crystals and searched by the AI instead of read as files. It grew to seventeen tables."
+   },
+   {
+    "major": true,
+    "d": "2026-08-30",
+    "t": "MS3 — same idea, rebuilt crystallization",
+    "b": "The third generation was named. The core concept of MeaningSpace was kept unchanged; what changed was the method of crystallization, and the database was reshaped to fit it, from seventeen tables to nine. After a conversation ends, an LLM reads it again, cuts it into topics and writes each topic's title, summary, outcome, successes and failures."
+   },
+   {
+    "major": true,
+    "d": "2026-12-12",
+    "t": "MS4 — the raw conversation becomes the ground",
+    "b": "MS4 began as MS3 plus one more layer: every line of the raw conversation, kept in full with line numbers and searchable. The aim was subtraction — find what MS3 was adding that could be removed, while keeping speed, accuracy and token use at least as good as MS3."
+   },
+   {
+    "major": false,
+    "d": "2026-12-13",
+    "t": "The partner starts recalling through MS4",
+    "b": "The AI partner in Claude Code began recalling the past through MS4, with MS3 still running beside it."
+   },
+   {
+    "major": true,
+    "d": "2026-12-14",
+    "t": "MS4 stands on its own",
+    "b": "The move was completed: MS3 is no longer opened. Crystallization runs only in MS4, and no LLM reads the conversation again. See the Subtract update on the same day."
+   }
+  ]
+ },
+ {
+  "era": "Era 7 — Subtraction: MS4",
+  "evs": [
+   {
+    "major": true,
+    "d": "2026-12-14",
+    "t": "Subtract update — the memory stops pushing, and stops paying to remember",
+    "b": "Two things were taken away on the same day. First, the hooks that brought the relevant past into every turn were removed; the partner now looks up its memory itself when the conversation needs it. Second, crystallization — the step that turns one conversation into memory — no longer uses an LLM. In MS3, an LLM read each finished conversation again: about 180 to 205 seconds and 0.43 to 1.28 million tokens per conversation. In MS4, the partner marks the conversation as it goes — the name of each topic, what was decided, what worked and what did not — and at crystallization a program only collects those marks: a median of 4.55 seconds and 0 tokens — about 40 times faster than the previous version, MS3."
+   },
+   {
+    "major": true,
+    "d": "2026-12-15",
+    "t": "Design: who and where, and many users",
+    "b": "Designed, not yet running. Every conversation carries one \"who\" and one \"where\". The gateway stamps the login identity onto it, whatever identity provider is used; without an identity there is no key, and the memory does not open — zero trust. Turns are cut at what the person says, and any stretch of a conversation is referred to by the conversation and its line numbers. Projects and tasks can change; the stretches of conversation they gather, once released, never change."
+   }
+  ]
  }
 ]

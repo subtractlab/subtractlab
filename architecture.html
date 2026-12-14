@@ -32,6 +32,114 @@ figure svg{width:100%;height:auto}figcaption{font-size:13px;color:var(--mouse);m
 <p class="lead">MeaningSpace is a semantic memory OS for an AI — and at the same time a <b>commander architecture</b> that turns web Claude itself (the chat page in a browser) into a group of sub-agents running in parallel at ¥0 extra API cost. This page lays out the whole structure, illustrated: DP multi-agent, self-learning, self-repair, and active coding.</p>
 <div class="anchorbox"><b>Digital anchor</b> — first published <b>2026-07-16 (JST)</b>. The date each mechanism went live is given in the text and in the <a href="/history.html">prior-art timeline</a>. The git commit history of this repository serves as a tamper-evident timestamp.</div>
 
+<h2 id="ms4">MS4: Memory by Subtraction (December 2026)</h2>
+<p>MS3 made memory by addition. After every conversation ended, an LLM read the whole thing again, cut it into topics, and wrote a title, a summary, an outcome, and the successes and failures of each — about 180 to 205 seconds and 0.43 to 1.28 million tokens per conversation. The memory was good. Making it was expensive, and it was written by a reader who had not been in the room.</p>
+<p>MS4 asks a different question: <strong>what is MS3 adding that can be taken away?</strong> The answer turned out to be the second reading itself.</p>
+<h3>The ground: every word, with a line number</h3>
+<p>The foundation of MS4 is the raw conversation — every line the human and the AI wrote, kept in full and numbered. Nothing above it replaces it. Every layer of meaning points back to the lines it came from, so any claim the memory makes can be opened and checked against what was actually said.</p>
+<h3>The AI writes the joints while it talks</h3>
+<p>In MS3, a separate reader found the topics afterwards. In MS4, the AI that is having the conversation marks it as it goes. When the topic changes, it names the topic that just closed and says how it ended — decided, still open, or overturned — what was decided, what worked, and what did not.</p>
+<p>These marks are ordinary words in the conversation, not a hidden channel. At crystallization, a program only collects them. <strong>No LLM reads the conversation again: a median of 4.55 seconds and 0 tokens per conversation</strong>, against about 180 to 205 seconds and up to 1.28 million tokens in MS3.</p>
+<p>This continues the principle of the original design: the AI that did the work also writes the judgment about the work. MS4 simply moves that moment from after the conversation to inside it.</p>
+<h3>Three levels of vectors</h3>
+<pre><code>talk line   one stretch of conversation on one topic, named by the AI
+  └ turn    one exchange: what the person said, and the reply
+      └ row one line of the raw conversation, with its line number
+</code></pre>
+<p>All three levels are embedded. A search can land on a whole topic, on a single exchange, or on one line — and from any of them, step up to the topic or down to the raw lines.</p>
+<h3>Landing: present, past, future</h3>
+<p>A search does not return a flat list. It lands, and reads the place it landed in three directions:</p>
+<table>
+<thead>
+<tr>
+<th>Direction</th>
+<th>What the AI sees</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Present</strong></td>
+<td>Where the newest conversation on this subject stopped, and what state things are in now</td>
+</tr>
+<tr>
+<td><strong>Past</strong></td>
+<td>How it got here — the decisions, reversals and failures along the way</td>
+</tr>
+<tr>
+<td><strong>Future</strong></td>
+<td>The goal this subject is heading toward, if one is close</td>
+</tr>
+</tbody>
+</table>
+<h3>The future axis</h3>
+<p>Above the conversations sits a small tree of intentions: <strong>vision → project → task</strong>. When a conversation lands near a project or task, its goal is carried into the conversation as the direction to move in. The tree is kept for what the human and the AI genuinely want the future to be — not for to-do notes.</p>
+<h3>Designed, not yet running: who and where, and many users (2026-12-15)</h3>
+<p>MS4 so far is one person and one AI. The design for many users, dated 2026-12-15, adds two of the five Ws:</p>
+<ul>
+<li>Every conversation carries one <strong>who</strong> and one <strong>where</strong>.</li>
+<li>The gateway stamps the login identity onto the conversation, whatever identity provider is used. <strong>No identity, no key — and the memory does not open.</strong> Zero trust by construction.</li>
+<li>Turns are cut at what the person says, and any stretch of conversation is referred to by its conversation and line numbers.</li>
+<li>Projects and tasks can change; the stretches of conversation they gather, once released, never change. Projects and tasks refer to them by number.</li>
+</ul>
+<h3>What was subtracted</h3>
+<p><strong>Three KPIs, MS3 → MS4 — compared with our own previous version, MS3.</strong> Crystallization is the step that turns one finished conversation into memory.</p>
+<table>
+<thead>
+<tr>
+<th>Crystallization, per conversation</th>
+<th>MS3 (previous version)</th>
+<th>MS4</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Speed</strong></td>
+<td>about 180–205 s</td>
+<td><strong>4.55 s</strong> (median)</td>
+<td><strong>about 40× faster</strong></td>
+</tr>
+<tr>
+<td><strong>Eco-token</strong></td>
+<td>about 0.43–1.28 M tokens</td>
+<td><strong>0</strong> (no LLM call)</td>
+<td><strong>eliminated</strong></td>
+</tr>
+<tr>
+<td><strong>Accuracy</strong></td>
+<td>—</td>
+<td>—</td>
+<td>not yet compared on the same questions</td>
+</tr>
+</tbody>
+</table>
+<p>We do not claim MS4 is more accurate than MS3: the two have not yet been measured on the same questions.</p>
+<p>What changed in how memory is made:</p>
+<table>
+<thead>
+<tr>
+<th>MS3</th>
+<th>MS4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>An LLM rereads every conversation afterwards</td>
+<td>No rereading — the marks are collected as written</td>
+</tr>
+<tr>
+<td>Topics found by a reader who was not there</td>
+<td>Topics named by the AI that was there</td>
+</tr>
+<tr>
+<td>The past pushed into every turn</td>
+<td>The AI looks up its memory when the conversation needs it</td>
+</tr>
+</tbody>
+</table>
+<p>On the public LongMemEval-S benchmark (500 questions), memory built this way — with zero LLM calls — answered 78.8% correctly (answering model Claude Haiku 5.5, scored by Claude Sonnet 5.5). See <a href="/meaningspace.html#longmemeval-s-a-public-benchmark">MeaningSpace</a> for the conditions.</p>
+<div class="plain"><b>Below:</b> the architecture as first published on 2026-07-16 (MS3 era). It is kept as a dated record.</div>
+
 <h2 id="overview">Overview — three layers and a commander</h2>
 <p>There are only four parts. <b>(1) A human</b> talks; <b>(2) the commander AI</b> (Eliza = Claude Desktop) decides; <b>(3) the semantic memory</b> (MeaningSpace / DuckDB) supplies the past; <b>(4) the DP lanes</b> (stand-ins of web Claude) do the work in parallel.</p>
 <div class="plain"><b>In plain words:</b> the owner (human) only talks to a capable secretary (the commander AI). The secretary pulls the company records (semantic memory), hands work to five part-timers (DP lanes), checks what comes back, and reports — all inside one environment.</div>

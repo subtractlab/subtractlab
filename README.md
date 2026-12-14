@@ -7,6 +7,7 @@
 | Repository | The problem it solves |
 |---|---|
 | **[meaningspace](https://github.com/subtractlab/meaningspace)** | Every AI session starts from zero. Keep every conversation whole, load only the meaning — with line-level addresses back to the source. |
+| **[meaningspace-ms4](https://github.com/subtractlab/meaningspace-ms4)** | Re-reading every conversation to summarize it costs as much as the conversation. The AI marks the topic while it talks; three vectors (topic, exchange, line) sit on the lossless log, and crystallizing takes zero LLM calls. |
 | **[ai-native-groupware](https://github.com/subtractlab/ai-native-groupware)** | Everyone writes, everyone reads — without a SaaS or a database server. One file per person on shared storage, DuckDB on every PC. |
 | **[progress-map](https://github.com/subtractlab/progress-map)** | Where every file is now, and why it changed. Each edit carries a reason and a reverse patch, tied to the conversation that caused it — no git. |
 | **[threshold-skills](https://github.com/subtractlab/threshold-skills)** | Keep dozens of AI procedures without even a catalog in the prompt. A skill lights up only when the task clears a similarity threshold. |
@@ -49,6 +50,7 @@ All built through conversation on MeaningSpace. See **[Products](https://subtrac
 | 2026-11-07 | Progress map published: [subtractlab/progress-map](https://github.com/subtractlab/progress-map) |
 | 2026-11-07 | Threshold skills published: [subtractlab/threshold-skills](https://github.com/subtractlab/threshold-skills) |
 | 2026-11-07 | subtractlab.com top page rebuilt as static, readable HTML (the visual tour moved to tour.html) |
+| 2026-12-15 | MeaningSpace MS4 published as its own repository: [subtractlab/meaningspace-ms4](https://github.com/subtractlab/meaningspace-ms4) — LongMemEval-S 78.8% (500 questions, 0 LLM calls to build memory); paper draft v0.4, DOI [10.5281/zenodo.25202748](https://doi.org/10.5281/zenodo.25202748) |
 
 Full dated history: **[timeline.md](timeline.md)**
 

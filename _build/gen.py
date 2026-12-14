@@ -84,6 +84,7 @@ NOTES = [("2026-11-07", "Organizations are made of context and data", "https://n
          ("2026-06-12", "Claude Opus 4.8, a wild horse — the reins were Effort", "https://note.com/subtractlab/n/n8f06045e2089"),
          ("2026-06-06", "AI memory is broken", "https://note.com/subtractlab/n/n55dd417277eb")]
 REPOS = [("meaningspace", "Keep every word of every conversation; load only the meaning — with line-level addresses back to the source."),
+         ("meaningspace-ms4", "The AI marks the topic while it talks. Three vectors over the lossless log; crystallizing takes zero LLM calls."),
          ("ai-native-groupware", "Everyone writes, everyone reads — without a SaaS or a database server."),
          ("progress-map", "Where every file is now, and why it changed. Each edit carries a reason and a reverse patch. No git."),
          ("threshold-skills", "Dozens of AI procedures with no catalog in the prompt. A skill lights up only above a similarity threshold.")]
@@ -206,7 +207,7 @@ def build_history(hist):
     p.append('<div class="crumb"><a href="/">SubtractLab</a> / Timeline</div><div class="golden"><div>'
              '<p class="eyebrow">Prior-art timeline</p><h1>The date it was built<br>does not move.</h1>'
              '<p class="lead">The dates on which each mechanism of MeaningSpace and its DP multi-agent foundation was designed, built and proven — a digital anchor for prior work by one builder and an AI.</p>'
-             '<p class="en">First published 2026-07-16 (JST), last updated 2026-12-07. The git commit history, GitHub Pages deploy records and search-engine index dates attest to when each entry existed. Table version: <a href="/timeline.html">timeline</a></p></div><div>')
+             '<p class="en">First published 2026-07-16 (JST), last updated 2026-12-15. The git commit history, GitHub Pages deploy records and search-engine index dates attest to when each entry existed. Table version: <a href="/timeline.html">timeline</a></p></div><div>')
     for era in hist:
         p.append(f'<div class="tl-era">{era["era"]}</div><div class="tl">')
         for e in era["evs"]:
@@ -219,7 +220,7 @@ def build_history(hist):
 
 def build_timeline_md(hist):
     out = ["# MeaningSpace / DP Multi-Agent — Prior-Art Timeline", "",
-           "**First published: 2026-07-16 (JST) · Updated 2026-12-07 · SubtractLab (one builder + AI)**", "",
+           "**First published: 2026-07-16 (JST) · Updated 2026-12-15 · SubtractLab (one builder + AI)**", "",
            "The confirmed date of each mechanism's design, implementation and proof. Source: crystals inside MeaningSpace (timestamped, structured development records). The git history of this repository serves as a third-party-verifiable timestamp. Illustrated version: [history.html](https://subtractlab.com/history.html)", ""]
     import re
     for era in hist:

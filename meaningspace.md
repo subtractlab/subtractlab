@@ -121,6 +121,49 @@ For this test we ran MeaningSpace as a memory layer inside Claude Code, and comp
 
 **Every question and both answers:** [every answer, side by side](meaningspace-benchmark-2026-12.html).
 
+## LongMemEval-S: a public benchmark
+
+The December measurement used our own questions about our own history. To give a figure anyone can place next to other systems themselves, we also ran MeaningSpace (MS4) on LongMemEval-S, a public benchmark of 500 questions about long chat histories ([Wu et al., arXiv:2410.10813](https://arxiv.org/abs/2410.10813)). Each question comes with its own history of 38 to 62 past chat sessions (48 on average, about 490,000 characters); the system has to remember facts, follow changes over time, and say when the answer is not in the history.
+
+| LongMemEval-S, 500 questions | MeaningSpace (MS4) |
+|---|---|
+| **Accuracy** | **78.8%** (394 of 500) |
+| **Speed** (search per question, answering model excluded) | **0.07 s** (0.013 s to search, 0.056 s to embed the question) |
+| **Eco-token** (LLM tokens spent building memory) | **0** — no LLM call at all |
+
+**How it was run.**
+
+- Questions: all 500 questions of LongMemEval-S, one run, no question removed — including the 30 questions whose answer is not in the history (90.0% correct, 27 of 30).
+- Building memory: each question's history was turned into memory the MS4 way. No LLM reads the history; only embeddings are computed (3.8 s per question on one GPU). Building memory costs 0 LLM tokens.
+- Answering model: Claude Haiku 5.5 (medium effort), with one fixed instruction for all questions.
+- Scoring: Claude Sonnet 5.5 (low effort), using the official LongMemEval scoring prompt, including the official prompt for questions with no answer. The official benchmark uses GPT-4o as the scorer; we did not re-score with GPT-4o.
+
+### Accuracy by question type
+
+| Question type | Questions | MS4 |
+|---|---|---|
+| Single session — what the user said | 70 | 91.4% (64) |
+| Single session — what the assistant said | 56 | 73.2% (41) |
+| Single session — preferences | 30 | 36.7% (11) |
+| Across sessions | 133 | 67.7% (90) |
+| Reasoning about time | 133 | 85.7% (114) |
+| Knowledge updates | 78 | 94.9% (74) |
+
+**Reading the number.** Results on LongMemEval move with the answering model, the scoring model and the scoring prompt. If you place this figure next to another system's, check that those three match.
+
+**Our conditions, in one line:** building memory with 0 LLM calls · answering model Claude Haiku 5.5 · scoring by Claude Sonnet 5.5 with the official prompt · all 500 questions · one run.
+
+**Limits.** One run only; with the same material, the answering model's wording alone moves a few questions either way between runs. Preference questions are weak (36.7%). Of the 106 misses, only 10 failed to find the right conversation; in 44, the right conversation was found but the passage holding the answer was not among the lines handed to the answering model; in 52, everything needed was there and the answer was still wrong.
+
+### How the designs differ
+
+Accuracy is one axis; this table compares designs, not scores. It lists only the differences we could confirm against the official documentation of both Mem0 and Zep.
+
+| | MeaningSpace (MS4) | Mem0 | Zep |
+|---|---|---|---|
+| **LLM when writing memory** | None — 0 LLM tokens to build memory | An LLM extracts facts from what is added ([docs](https://docs.mem0.ai/core-concepts/how-it-works)) | An LLM-driven pipeline extracts entities and facts into a temporal knowledge graph ([docs](https://help.getzep.com/how-graph-creation-works)) |
+| **What is kept** | Facts, plus a layer of judgment written during the conversation by the AI that took part in it: per topic, what was decided, what was overturned, what worked and what failed | Extracted facts — preferences, decisions, plans and other details ([docs](https://docs.mem0.ai/core-concepts/how-it-works)) | Entities, relationships and facts, each with the time it became valid or invalid ([docs](https://help.getzep.com/graph-overview)) |
+
 ## Architecture
 
 One conversation window. Behind it, MeaningSpace — a proprietary environment built and run by SubtractLab. Not Claude Code, not Codex, not an IDE plugin. Inside it the AI partner (internally called Eliza) remembers, searches, builds and checks its own work. This was the setup until 23 November 2026. Since then the same memory also runs inside Claude Code (see [Timeline](history.html), Era 6).

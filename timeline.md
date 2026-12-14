@@ -1,6 +1,6 @@
 # MeaningSpace / DP Multi-Agent — Prior-Art Timeline
 
-**First published: 2026-07-16 (JST) · Updated 2026-12-07 · SubtractLab (one builder + AI)**
+**First published: 2026-07-16 (JST) · Updated 2026-12-15 · SubtractLab (one builder + AI)**
 
 The confirmed date of each mechanism's design, implementation and proof. Source: crystals inside MeaningSpace (timestamped, structured development records). The git history of this repository serves as a third-party-verifiable timestamp. Illustrated version: [history.html](https://subtractlab.com/history.html)
 
@@ -63,6 +63,22 @@ The confirmed date of each mechanism's design, implementation and proof. Source:
 |---|---|
 | 2026-11-23 | **MeaningSpace moves onto Claude Code** — The AI partner now runs inside Claude Code, and MeaningSpace becomes its memory. Each turn, hooks bring in the relevant past, and memory is searched with MeaningSpace's tools instead of by reading files. In a first test on five questions about past decisions, Claude Code with MeaningSpace answered 89% correctly; plain Claude Code, searching files and folders, answered 59%. Time and tool calls fell by about 60%. |
 | 2026-12-06 | **Measured against plain Claude Code — better on all three KPIs** — Questions about how MeaningSpace itself was built, same model, both run inside Claude Code. Plain Claude Code read only raw conversation logs (JSONL) as files. On 19 fact questions: accuracy 90% → 96%; speed 70% less (66 s to 20 s per question); eco-token: tokens 82% less. On 3 "what happened to …?" questions, accuracy 67% → 100%. This compares two setups on Claude Code; it is not a comparison with the earlier chat-based MeaningSpace. Every question and both answers: [every answer, side by side](meaningspace-benchmark-2026-12.html). |
+
+## Lineage — MS1 to MS4
+| Date | Event |
+|---|---|
+| 2025-10 | MS1 — a meaning space you could see in 3D — The first working form, running by 2025-10-19 at the latest: conversations kept in a SQLite database, each given coordinates in a meaning space and drawn as a 3D view in the browser. SQLite later proved too slow for the way the AI searched it. |
+| 2026-01-02 | MS2 — the crystal database on DuckDB — The memory moved to DuckDB, and the first crystal was written on this day. Conversations were stored as crystals and searched by the AI instead of read as files. It grew to seventeen tables. |
+| 2026-08-30 | **MS3 — same idea, rebuilt crystallization** — The third generation was named. The core concept of MeaningSpace was kept unchanged; what changed was the method of crystallization, and the database was reshaped to fit it, from seventeen tables to nine. After a conversation ends, an LLM reads it again, cuts it into topics and writes each topic's title, summary, outcome, successes and failures. |
+| 2026-12-12 | **MS4 — the raw conversation becomes the ground** — MS4 began as MS3 plus one more layer: every line of the raw conversation, kept in full with line numbers and searchable. The aim was subtraction — find what MS3 was adding that could be removed, while keeping speed, accuracy and token use at least as good as MS3. |
+| 2026-12-13 | The partner starts recalling through MS4 — The AI partner in Claude Code began recalling the past through MS4, with MS3 still running beside it. |
+| 2026-12-14 | **MS4 stands on its own** — The move was completed: MS3 is no longer opened. Crystallization runs only in MS4, and no LLM reads the conversation again. See the Subtract update on the same day. |
+
+## Era 7 — Subtraction: MS4
+| Date | Event |
+|---|---|
+| 2026-12-14 | **Subtract update — the memory stops pushing, and stops paying to remember** — Two things were taken away on the same day. First, the hooks that brought the relevant past into every turn were removed; the partner now looks up its memory itself when the conversation needs it. Second, crystallization — the step that turns one conversation into memory — no longer uses an LLM. In MS3, an LLM read each finished conversation again: about 180 to 205 seconds and 0.43 to 1.28 million tokens per conversation. In MS4, the partner marks the conversation as it goes — the name of each topic, what was decided, what worked and what did not — and at crystallization a program only collects those marks: a median of 4.55 seconds and 0 tokens — about 40 times faster than the previous version, MS3. |
+| 2026-12-15 | **Design: who and where, and many users** — Designed, not yet running. Every conversation carries one "who" and one "where". The gateway stamps the login identity onto it, whatever identity provider is used; without an identity there is no key, and the memory does not open — zero trust. Turns are cut at what the person says, and any stretch of a conversation is referred to by the conversation and its line numbers. Projects and tasks can change; the stretches of conversation they gather, once released, never change. |
 
 ---
 *Every addition is dated by its commit. Evidence that entries were not altered: git history, GitHub Pages deploy records and search-engine index dates.*
