@@ -79,7 +79,7 @@ Agentic coding tools (Claude Code, Cursor, Devin) spend most of their tokens on 
 
 MeaningSpace eliminates orientation entirely.
 
-**SweepSearch** computes a single inner product between the query vector and all 1,400+ crystal vectors — no reranker, no multi-stage pipeline, no orchestration. One operation returns both the relevant crystals and the domain-specific skills needed to work with them. It's 2.7× faster than the previous reranker-based approach, and the speed gap widens as crystals accumulate.
+**SweepSearch** (retired on 1 September 2026, when search became one fused path) computed a single inner product between the query vector and all crystal vectors, 1,400+ as of June 2026, with no reranker, no multi-stage pipeline and no orchestration. One operation returned both the relevant crystals and the domain-specific skills needed to work with them. It was 2.7× faster than the reranker-based approach before it.
 
 Each crystal isn't a raw document. It's **compressed judgment**: what worked (posi), what failed (nega), how understanding shifted (evolution_point). Retrieving a crystal doesn't give you text — it gives you *learned experience*.
 
@@ -93,7 +93,7 @@ Search now reads a nightly Parquet copy of the meaning layer instead of the data
 | Data needed to search | 2.3 GB | 157 MB |
 | 5 readers at once while a writer holds the database | 0 of 50 succeeded | 50 of 50 succeeded |
 
-**Multi-user: tested with agents, not yet with people.** Treating each AI agent as one user, a second agent worked on the same host alongside the first — reading memory and editing code — and passed three runs in a row. The 5-reader test ran the read path as five processes, not five full agents. Writes are serialized by one host, so we expect human users to work the same way; that is not tested yet. Details: [github.com/subtractlab/meaningspace](https://github.com/subtractlab/meaningspace). Paper (preprint, v0.3): [doi.org/10.5281/zenodo.24388335](https://doi.org/10.5281/zenodo.24388335).
+**Multi-user: tested with agents, not yet with people.** Treating each AI agent as one user, a second agent worked on the same host alongside the first — reading memory and editing code — and passed three runs in a row. The 5-reader test ran the read path as five processes, not five full agents. Writes are serialized by one host, so we expect human users to work the same way; that is not tested yet. Details: [github.com/subtractlab/meaningspace](https://github.com/subtractlab/meaningspace). Paper (preprint, v0.4): [doi.org/10.5281/zenodo.24388335](https://doi.org/10.5281/zenodo.24388335).
 
 ## December 2026: measured against plain Claude Code
 
@@ -215,7 +215,7 @@ This is why retrieval isn't lookup — it's computed reasoning. The AI doesn't j
 
 *Retired on 25 July 2026.* Measurement showed that the three interference signals were not used in practice. The value came from the posi, nega and evolution text written at crystallization, which is now attached to every search result. This section is kept as a record.
 
-These three axes aren't just metadata. They are **searchable vectors**. When the AI searches for relevant memories, [QIS (Quantum Inspired Semantic Space)](https://subtractlab.com/qis) computes an interference score across posi, nega, and evolution_point — not just text similarity. A crystal whose failures are relevant to your current situation ranks higher than one that merely mentions the same topic. This is what no other memory system does: retrieve by *judgment relevance*, not keyword or embedding proximity alone.
+In this design the three axes were also **searchable vectors**. When the AI searched for relevant memories, [QIS (Quantum Inspired Semantic Space)](https://subtractlab.com/qis) computed an interference score across posi, nega and evolution_point, not just text similarity. The aim was to rank a crystal whose failures were relevant to the current situation above one that merely mentioned the same topic.
 
 ### Fractal Organization: Scale × Kind
 
@@ -302,7 +302,7 @@ MeaningSpace is not a concept. It's running in production. Every day. The [produ
 
 ## The Paper
 
-MeaningSpace is described in a paper with measurements: [MeaningSpace: Keep Every Word, Load Only the Meaning](https://subtractlab.com/papers/meaningspace) (draft v0.2, 2026, DOI [10.5281/zenodo.24388336](https://doi.org/10.5281/zenodo.24388336)).
+MeaningSpace is described in a paper with measurements: [MeaningSpace: Keep Every Word, Load Only the Meaning](https://subtractlab.com/papers/meaningspace) (draft v0.4, 2026, DOI [10.5281/zenodo.25202748](https://doi.org/10.5281/zenodo.25202748)).
 
 ## Explore SubtractLab
 
